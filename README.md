@@ -115,3 +115,6 @@ College of Engineering Bhubaneswar
 
 *Built as an independent educational software development project.*
 <img width="1440" height="814" alt="Screenshot 2026-12-18 at 1 32 09 PM" src="https://github.com/user-attachments/assets/575507f4-f57d-44d7-8f87-128a37a1f17a" />
+<img width="1440" height="811" alt="Screenshot 2026-12-18 at 1 32 37 PM" src="https://github.com/user-attachments/assets/2e055550-9144-40c1-b16a-9f0005030859" />
+<img width="1440" height="806" alt="Screenshot 2026-12-18 at 1 32 57 PM" src="https://github.com/user-attachments/assets/cf9a6909-31e6-40d5-816e-c7b53f548964" />
+<img width="1440" height="809" alt="Screenshot 2026-12-18 at 1 33 08 PM" src="https://github.com/user-attachments/assets/93de90ee-55f4-4c11-bff3-6e12f30e889d" />
