@@ -11,7 +11,7 @@ const defenceCommandData = {
     Army: {
       title: 'Indian Army',
       short: 'Land power and national service.',
-      letter: 'A',
+      domain: 'Land',
       intro: 'The Indian Army is the land component of the Indian Armed Forces. This introductory view focuses on broad roles and institutions rather than operational detail.',
       facts: [
         ['Primary domain', 'Land-based military operations and support to national security.'],
@@ -22,7 +22,7 @@ const defenceCommandData = {
     Navy: {
       title: 'Indian Navy',
       short: 'Maritime security across the seas.',
-      letter: 'N',
+      domain: 'Sea',
       intro: 'The Indian Navy is the maritime component of the Indian Armed Forces. Its public-facing story encompasses maritime security, sea-going capability, aviation and humanitarian roles.',
       facts: [
         ['Primary domain', 'Maritime operations, sea-lane security and naval presence.'],
@@ -33,7 +33,7 @@ const defenceCommandData = {
     'Air Force': {
       title: 'Indian Air Force',
       short: 'Air and aerospace power.',
-      letter: 'AF',
+      domain: 'Air',
       intro: 'The Indian Air Force is the air component of the Indian Armed Forces. Its broad public role includes air power, air defence, air mobility and assistance during emergencies.',
       facts: [
         ['Primary domain', 'Air and aerospace operations, mobility and support missions.'],
@@ -54,22 +54,22 @@ const defenceCommandData = {
     ]
   },
   equipment: [
-    { name: 'Tejas', initial: 'T', services: ['Air Force'], category: 'Aircraft', label: 'Light combat aircraft', description: 'An Indian light combat aircraft programme publicly associated with the Indian Air Force.', note: 'This overview intentionally omits operational and technical-use details.' },
-    { name: 'ALH Dhruv', initial: 'D', services: ['Army', 'Air Force', 'Navy'], category: 'Helicopter', label: 'Utility helicopter', description: 'An indigenous helicopter family publicly associated with multiple Indian services.', note: 'Service variants and roles are described in public sources.' },
-    { name: 'Arjun Mk1A', initial: 'A', services: ['Army'], category: 'Armoured system', label: 'Main battle tank', description: 'An Indian main battle tank programme referenced in public Ministry of Defence material.', note: 'This card is for general awareness only.' },
-    { name: 'Pinaka', initial: 'P', services: ['Army'], category: 'Rocket system', label: 'Multi-barrel rocket launcher', description: 'An Indian multi-barrel rocket launcher system publicly documented in defence-industry and ministry information.', note: 'No operational parameters are presented here.' },
-    { name: 'INS Vikrant', initial: 'V', services: ['Navy'], category: 'Naval platform', label: 'Aircraft carrier', description: 'India’s indigenously built aircraft carrier, publicly associated with the Indian Navy.', note: 'See official Navy and Ministry of Defence sources for public updates.' },
-    { name: 'INS Kolkata', initial: 'K', services: ['Navy'], category: 'Naval platform', label: 'Guided-missile destroyer', description: 'A class of Indian Navy destroyers widely covered in public sources.', note: 'Platform information is kept intentionally high level.' },
-    { name: 'Akash', initial: 'AK', services: ['Army', 'Air Force'], category: 'Air defence system', label: 'Surface-to-air missile system', description: 'An Indian air-defence missile system referenced in public sources.', note: 'This page does not provide operational specifications.' },
-    { name: 'BrahMos', initial: 'B', services: ['Army', 'Navy', 'Air Force'], category: 'Missile system', label: 'Supersonic cruise missile', description: 'A missile system publicly associated with Indian service use in several domains.', note: 'Refer to official public sources for current programme information.' },
-    { name: 'C-17 Globemaster III', initial: 'C17', services: ['Air Force'], category: 'Aircraft', label: 'Strategic airlift aircraft', description: 'A transport aircraft publicly operated by the Indian Air Force for strategic airlift roles.', note: 'This summary is introductory and non-operational.' }
+    { id: 'tejas', name: 'Tejas', services: ['Air Force'], category: 'Aircraft', label: 'Light combat aircraft' },
+    { id: 'alh-dhruv', name: 'ALH Dhruv', services: ['Army', 'Air Force', 'Navy'], category: 'Helicopter', label: 'Utility helicopter' },
+    { id: 'arjun-mk1a', name: 'Arjun Mk1A', services: ['Army'], category: 'Armoured system', label: 'Main battle tank' },
+    { id: 'pinaka', name: 'Pinaka', services: ['Army'], category: 'Rocket system', label: 'Multi-barrel rocket launcher' },
+    { id: 'ins-vikrant', name: 'INS Vikrant', services: ['Navy'], category: 'Naval platform', label: 'Aircraft carrier' },
+    { id: 'ins-kolkata', name: 'INS Kolkata', services: ['Navy'], category: 'Naval platform', label: 'Guided-missile destroyer' },
+    { id: 'akash', name: 'Akash', services: ['Army', 'Air Force'], category: 'Air defence system', label: 'Surface-to-air missile system' },
+    { id: 'brahmos', name: 'BrahMos', services: ['Army', 'Navy', 'Air Force'], category: 'Missile system', label: 'Supersonic cruise missile' },
+    { id: 'c-17-globemaster-iii', name: 'C-17 Globemaster III', services: ['Air Force'], category: 'Aircraft', label: 'Strategic airlift aircraft' }
   ],
   timeline: [
-    { year: '1947–48', title: 'First Indo–Pakistan war', text: 'A conflict following the 1947 partition whose events shaped early security and military history in the region.' },
-    { year: '1962', title: 'Sino–Indian War', text: 'A short but consequential conflict in the Himalayan border region that remains a significant part of modern Indian military history.' },
-    { year: '1971', title: 'Indo–Pakistan war', text: 'A conflict in December 1971 associated with the creation of Bangladesh and an important chapter in the history of the Indian Armed Forces.' },
-    { year: '1999', title: 'Kargil conflict', text: 'A conflict in the Kargil sector of Jammu and Kashmir remembered for operations in difficult high-altitude terrain.' },
-    { year: '2004', title: 'Indian Ocean tsunami response', text: 'The armed forces contributed to humanitarian assistance and disaster-relief efforts after the Indian Ocean tsunami.' }
+    { id: 'first-indo-pakistan-war', year: '1947–48', title: 'First Indo–Pakistan war' },
+    { id: 'sino-indian-war', year: '1962', title: 'Sino–Indian War' },
+    { id: 'indo-pakistan-war-1971', year: '1971', title: 'Indo–Pakistan war' },
+    { id: 'kargil-conflict', year: '1999', title: 'Kargil conflict' },
+    { id: 'indian-ocean-tsunami-response', year: '2004', title: 'Indian Ocean tsunami response' }
   ],
   careers: [
     { id: 'nda', title: 'NDA & NA', type: 'After Class XII', route: 'UPSC examination → selection process → academy training', text: 'A widely known officer-entry route conducted through the Union Public Service Commission. Requirements and dates are defined by the current notification.', source: 'upsc' },
@@ -80,6 +80,11 @@ const defenceCommandData = {
     { id: 'army', title: 'Army officer entries', type: 'Army route', route: 'Service notice → selection process → training', text: 'The Indian Army recruitment portal provides current notices and official updates for applicable officer entries.', source: 'army' }
   ]
 };
+
+// Use the same fragments in the HTML generator and the search index.
+defenceCommandData.anchor = (...parts) => parts
+  .map(part => part.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''))
+  .join('-');
 
 if (typeof module === 'object') module.exports = defenceCommandData;
 else window.DC_DATA = defenceCommandData;

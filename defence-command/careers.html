@@ -1,89 +1,399 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Explore broad officer-entry pathways and official sources for Indian defence careers." />
-    <title>Defence Careers — Defence Command</title><link rel="stylesheet" href="css/styles.css" />
-    <script src="js/data.js" defer></script><script src="js/shell.js" defer></script><script src="js/app.js" defer></script>
+  <head prefix="og: https://ogp.me/ns#">
+    <meta charset="UTF-8" />
+    <title>Defence careers — Defence Command</title>
+    <meta name="description" content="Check NDA and CDS exam eligibility by academy using UPSC notifications and browse official Indian defence recruitment notices." />
+    <link rel="canonical" href="https://defence-command.netlify.app/careers" />
+    <link rel="icon" href="assets/images/defence-command-icon.png" type="image/png" sizes="32x32" />
+    <meta property="og:title" content="Defence careers — Defence Command" />
+    <meta property="og:description" content="Check NDA and CDS exam eligibility by academy using UPSC notifications and browse official Indian defence recruitment notices." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://defence-command.netlify.app/careers" />
+    <meta property="og:site_name" content="Defence Command" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content="https://defence-command.netlify.app/assets/images/defence-command-hero.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta property="og:image:alt" content="Illustration of a uniformed figure overlooking the sea at sunset, with a ship and an aircraft in the distance." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Defence careers — Defence Command" />
+    <meta name="twitter:description" content="Check NDA and CDS exam eligibility by academy using UPSC notifications and browse official Indian defence recruitment notices." />
+    <meta name="twitter:image" content="https://defence-command.netlify.app/assets/images/defence-command-hero.jpg" />
+    <meta name="twitter:image:alt" content="Illustration of a uniformed figure overlooking the sea at sunset, with a ship and an aircraft in the distance." />
+    <!-- END metadata -->
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/eligibility-common.js" defer></script>
+    <script src="js/nda-eligibility.js" defer></script>
+    <script src="js/cds-eligibility.js" defer></script>
+    <script src="js/eligibility.js" defer></script>
+    <script src="js/data.js" defer></script><script src="js/shell.js" defer></script><script src="js/reference-model.js" defer></script><script src="js/reference-tools.js" defer></script><script src="js/app.js" defer></script>
   </head>
   <body data-page="careers">
     <a class="skip-link" href="#main-content">Skip to content</a><!-- GENERATED header -->
     <header class="site-header">
       <div class="site-header__inner layout-container">
-        <a class="brand" href="index.html" aria-label="Defence Command home"><span class="brand__mark" aria-hidden="true"></span><span>Defence Command</span></a>
+        <a aria-label='Defence Command home' class='brand' href='/'><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Defence Command</span></a>
         <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-          <a href="index.html">Home</a>
-          <a href="forces.html">Forces</a>
-          <a href="ranks.html">Ranks</a>
-          <a href="equipment.html">Equipment</a>
-          <a href="history.html">History</a>
-          <a href="careers.html" aria-current="page">Careers</a>
-          <a href="about.html">About</a>
+          <a href='/'>Home</a>
+          <a href='/updates'>Updates</a>
+          <a href='/forces'>Forces</a>
+          <a href='/ranks'>Ranks</a>
+          <a href='/equipment'>Equipment</a>
+          <a href='/history'>History</a>
+          <a aria-current='page' href='/careers'>Careers</a>
+          <a href='/about'>About</a>
         </nav>
         <div class="header-actions">
-          <button class="icon-button global-search" type="button" aria-label="Search Defence Command" aria-haspopup="dialog" hidden><span aria-hidden="true">⌕</span></button>
-          <button class="icon-button theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">◐</span></button>
+          <button class="icon-button global-search" type="button" aria-label="Search Defence Command" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" hidden><span class="search-icon" aria-hidden="true"></span><span class="search-label">Search</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+          <button class="icon-button theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☾</span></button>
           <button class="icon-button nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation" hidden><span aria-hidden="true">☰</span></button>
         </div>
       </div>
     </header>
     <!-- END header -->
     <main id="main-content" tabindex="-1">
-      <section class="page-hero page-hero--compact"><div class="layout-container page-hero__inner"><p class="eyebrow">Defence careers</p><h1>Your journey to<br /><em>service starts here.</em></h1><p>Use this page to understand common officer-entry routes at a glance—then always use the latest official notification for eligibility and dates.</p></div></section>
+      <section class="page-hero">
+        <div class="layout-container page-hero__inner">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href='/'>Home</a><span aria-hidden="true">/</span><span>Careers</span></nav>
+          <h1>Defence careers</h1>
+          <p>Check your exam eligibility or <a class="career-jump" href="#recruitment-notices">browse official recruitment notices</a>.</p>
+        </div>
+      </section>
+      <section id="eligibility-calculator" class="section layout-container notice-section" aria-labelledby="eligibility-title">
+        <div class="reference-section-heading">
+          <h2 id="eligibility-title">Defence exam eligibility calculator</h2>
+          <p>Choose an exam to check your eligibility for each academy. Your answers stay in this browser.</p>
+        </div>
+        <div class="eligibility-panel">
+          <fieldset class="exam-picker" id="exam-picker" hidden>
+            <legend>Exam</legend>
+            <div class="exam-options">
+              <label><input type="radio" name="exam" value="nda" checked> NDA &amp; NA (I) 2027</label>
+              <label><input type="radio" name="exam" value="cds"> CDS (I) 2027</label>
+            </div>
+          </fieldset>
+          <div data-for-exam="nda">
+          <h3>National Defence Academy and Naval Academy</h3>
+          <!-- GENERATED eligibility-source -->
+    <p>Application deadline <time datetime="2026-12-22T18:00+05:30">22 Dec 2026, 18:00 IST</time></p><p class="reference-provenance"><span>Reviewed <time datetime="2026-12-04">4 Dec 2026</time></span><a href="https://upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf" target="_blank" rel="noopener noreferrer">UPSC NDA and NA (I) 2027 notification (PDF) <span aria-hidden="true">↗</span></a><a href="https://cms.upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-i-2027/" target="_blank" rel="noopener noreferrer">UPSC examination page and application dates <span aria-hidden="true">↗</span></a></p>
+    <!-- END eligibility-source -->
+          </div>
+          <div data-for-exam="cds">
+            <h3>Combined Defence Services</h3>
+            <!-- GENERATED cds-source -->
+    <p>Application deadline <time datetime="2026-12-22T18:00+05:30">22 Dec 2026, 18:00 IST</time></p><p class="reference-provenance"><span>Reviewed <time datetime="2026-12-04">4 Dec 2026</time></span><a href="https://upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf" target="_blank" rel="noopener noreferrer">UPSC CDS (I) 2027 notification (PDF) <span aria-hidden="true">↗</span></a><a href="https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-i-2027/" target="_blank" rel="noopener noreferrer">UPSC CDS examination page and application dates <span aria-hidden="true">↗</span></a></p>
+    <!-- END cds-source -->
+          </div>
+          <noscript><p>Enable JavaScript to use the calculator, or read section 3 of the relevant UPSC notice for the eligibility rules.</p></noscript>
+          <form id="eligibility-check" autocomplete="off" hidden>
+            <fieldset>
+              <legend>Candidate details</legend>
+              <div class="eligibility-fields">
+                <div class="search-field">
+                  <label for="eligibility-birth">Date of birth on your school certificate</label>
+                  <div class="birth-control">
+                    <input type="text" id="eligibility-birth" name="birth" inputmode="numeric" placeholder="DD/MM/YYYY" aria-describedby="birth-help" required>
+                    <span class="birth-picker">
+                      <span class="calendar-icon" aria-hidden="true"></span>
+                      <input type="date" id="birth-calendar" aria-label="Choose date of birth from calendar">
+                    </span>
+                  </div>
+                  <span class="eligibility-help" id="birth-help">Type eight digits in day, month, year order. Slashes appear automatically.</span>
+                </div>
+                <label class="select-field">Nationality category
+                  <select name="nationality" required>
+                    <option value="">Choose a category</option>
+                    <option value="india">Citizen of India</option>
+                    <option value="gorkha">Gorkha subject of Nepal</option>
+                    <option value="nepal">Other subject of Nepal</option>
+                    <option value="origin">Person of Indian origin in the migration category</option>
+                    <option value="other">None of these</option>
+                    <option value="unsure">Unsure</option>
+                  </select>
+                </label>
+                <p id="migration-help" class="eligibility-help" hidden>UPSC includes people of Indian origin who moved to India to settle permanently from Pakistan, Burma, Sri Lanka, Kenya, Uganda, Tanzania, Zambia, Malawi, Zaire, Ethiopia or Vietnam.</p>
+                <label class="select-field" hidden>Has the Government of India issued your certificate of eligibility?
+                  <select name="certificate" required disabled>
+                    <option value="">Choose an answer</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Unsure</option>
+                  </select>
+                </label>
+                <label class="select-field" data-for-exam="nda">Are you unmarried and able to remain so through training?
+                  <select name="marriage" required>
+                    <option value="">Choose an answer</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Unsure</option>
+                  </select>
+                </label>
+                <label class="select-field" data-for-exam="cds">CDS course category
+                  <select name="courseCategory" required>
+                    <option value="">Choose a category</option><option value="men">Men’s entries</option><option value="women">Women’s entry</option><option value="unsure">Unsure</option>
+                  </select>
+                </label>
+                <label class="select-field" data-for-exam="cds">Current marital status
+                  <select name="cdsMarriage" required>
+                    <option value="">Choose your status</option><option value="single">Never married</option><option value="married">Married</option><option value="widowed">Widowed and have not remarried</option><option value="divorced">Divorced and have not remarried</option><option value="unsure">Other or unsure</option>
+                  </select>
+                </label>
+                <label class="select-field" hidden><span id="ota-question">Do you meet the additional conditions for OTA?</span>
+                  <select name="otaConditions" required disabled>
+                    <option value="">Choose an answer</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Unsure</option>
+                  </select>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset data-for-exam="nda">
+              <legend>Education</legend>
+              <div class="eligibility-fields">
+                <label class="select-field">Class 12 or equivalent
+                  <select name="education" required>
+                    <option value="">Choose your current status</option><option value="passed">Passed</option><option value="appearing">Appearing for the qualifying examination</option><option value="below">Class 11 or earlier</option><option value="other">Other qualification or unsure of equivalence</option>
+                  </select>
+                </label>
+                <label class="select-field" hidden>Does your Class 12 qualification include Physics, Chemistry and Mathematics?
+                  <select name="pcm" required disabled>
+                    <option value="">Choose an answer</option><option value="yes">Yes, all three subjects</option><option value="no">No</option><option value="unsure">Unsure</option>
+                  </select>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset data-for-exam="nda">
+              <legend>Service entry conditions</legend>
+              <div class="eligibility-fields">
+                <label class="select-field">Does either service restriction below apply to you?
+                  <select name="restriction" aria-describedby="restriction-help" required>
+                    <option value="">Choose an answer</option><option value="no">Neither applies</option><option value="yes">At least one applies</option><option value="unsure">Unsure</option>
+                  </select>
+                  <span class="eligibility-help" id="restriction-help">The Ministry of Defence has barred you from holding a commission, or you resigned or withdrew from a service training academy on disciplinary grounds.</span>
+                </label>
+                <label class="select-field">Pilot aptitude test history (Air Force)
+                  <select name="pilot" required>
+                    <option value="">Choose your test history</option><option value="new">Never taken CPSS or PABT</option><option value="passed">Officially notified of passing</option><option value="failed">Previously failed CPSS or PABT</option><option value="glasses">Testing withheld for habitual use of glasses</option><option value="unsure">Result pending or unsure</option>
+                  </select>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset data-for-exam="cds">
+              <legend>Education</legend>
+              <div class="eligibility-fields">
+                <label class="select-field">Degree status
+                  <select name="degreeStage" required>
+                    <option value="">Choose your status</option><option value="graduate">Degree completed</option><option value="final">In the final year or semester</option><option value="earlier">Before final year or no degree</option><option value="unsure">Other qualification or unsure</option>
+                  </select>
+                </label>
+                <label class="select-field" hidden>Degree from a recognised university or institution
+                  <select name="degree" required disabled>
+                    <option value="">Choose your qualification</option><option value="be">Bachelor of Engineering (BE) or confirmed equivalent</option><option value="engineering">Other engineering degree</option><option value="bsc-physics">B.Sc. with Physics as a core or elective subject</option><option value="other-degree">Another recognised degree or equivalent</option><option value="unsure">Recognition or equivalence uncertain</option>
+                  </select>
+                </label>
+                <label class="select-field" hidden>Did you study both Physics and Mathematics in Class 12?
+                  <select name="schoolPM" required disabled>
+                    <option value="">Choose an answer</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Unsure</option>
+                  </select>
+                </label>
+                <label class="search-field" hidden>When can you provide proof of passing? (Optional)
+                  <input type="text" name="proofDate" inputmode="numeric" placeholder="DD/MM/YYYY" disabled>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset data-for-exam="cds">
+              <legend>Service entry conditions</legend>
+              <div class="eligibility-fields">
+                <label class="select-field">Previous defence service or training restriction
+                  <select name="cdsService" aria-describedby="cds-service-help" required>
+                    <option value="">Choose an answer</option><option value="clear">None of these</option><option value="barred">Commissioning bar or disqualifying academy removal</option><option value="ima">Withdrawn for officer-like qualities from IMA</option><option value="ota">Withdrawn for officer-like qualities from OTA</option><option value="ncc-graduate">Withdrawn for officer-like qualities from the NCC and Graduates’ course</option><option value="naval-cadet">Special Entry Naval Cadet withdrawn for officer-like qualities</option><option value="unsure">Another record, multiple withdrawals or unsure</option>
+                  </select>
+                  <span class="eligibility-help" id="cds-service-help">A disqualifying removal includes expulsion for discipline or a training discharge that bars further military service.</span>
+                </label>
+                <label class="select-field" hidden>Does an Air Force flying restriction apply?
+                  <select name="flyingRestriction" aria-describedby="cds-flying-help" required disabled>
+                    <option value="">Choose an answer</option><option value="no">Neither applies</option><option value="yes">At least one applies</option><option value="unsure">Unsure</option>
+                  </select>
+                  <span class="eligibility-help" id="cds-flying-help">The notice lists a previous Navy selection board or pilot aptitude failure (CPSS/PABT), and habitual use of spectacles.</span>
+                </label>
+                <label class="select-field" hidden>Do you hold a valid, current commercial pilot licence issued by DGCA India?
+                  <select name="licence" required disabled>
+                    <option value="">Choose an answer</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Unsure</option>
+                  </select>
+                </label>
+              </div>
+            </fieldset>
+            <div class="eligibility-actions">
+              <button class="button button--primary" type="submit">Check eligibility</button>
+              <button class="text-button" type="button" id="eligibility-clear">Clear answers</button>
+            </div>
+          </form>
+          <section id="eligibility-result" class="eligibility-result" aria-labelledby="eligibility-result-title" hidden>
+            <h3 id="eligibility-result-title" tabindex="-1">Your eligibility by entry</h3>
+            <p id="eligibility-summary"></p>
+            <ul id="eligibility-common"></ul>
+            <dl id="eligibility-entries"></dl>
+            <p class="eligibility-help" data-for-exam="cds">CDS candidates must observe the marriage restrictions from application through training. List AFA first for Air Force consideration. For OTA, women select it as their sole preference and men list it last when also applying for a permanent commission.</p>
+            <p class="eligibility-help">UPSC verifies your documents. Medical fitness is assessed separately under Appendix III. Selection also requires the written examination and SSB assessment.</p>
+          </section>
+        </div>
+      </section>
+      <section id="recruitment-notices" class="section layout-container notice-section" aria-labelledby="recruitment-notices-title">
+        <div class="reference-section-heading">
+          <h2 id="recruitment-notices-title">Official recruitment notices</h2>
+          <p>Application dates follow the linked notices and amendments in India Standard Time. Confirm eligibility and any later changes with the publisher.</p>
+        </div>
+        <!-- GENERATED notices -->
+    <form id="notice-filters" class="reference-filters" aria-label="Filter recruitment notices" hidden>
+          <div class="reference-filters__fields"><label class="select-field">Service<select id="notice-service"><option value="">All</option><option value="Air Force">Air Force</option><option value="Tri-service">Tri-service</option></select></label>
+              <label class="select-field">Entry route<select id="notice-route"><option value="">All</option><option value="AFCAT">AFCAT</option><option value="CDS">CDS</option><option value="NDA and NA">NDA and NA</option></select></label>
+              <label class="select-field">Application window<select id="notice-state"><option value="">All</option><option value="within">Within published dates</option><option value="scheduled">Scheduled</option><option value="deadline">Deadline day</option><option value="closed">Closed</option><option value="official">See official notice</option></select></label></div>
+          <button type="button" id="notice-clear" class="text-button">Clear filters</button>
+        </form>
+        <p id="notice-count" class="result-count" role="status" hidden></p>
+        <div class="notice-grid">
+        <article class="career-notice" id="notice-nda-na-i-2027" data-record tabindex="-1" aria-labelledby="notice-title-nda-na-i-2027" data-service="Tri-service" data-route="NDA and NA" data-opens-on="2026-12-02" data-closes-on="2026-12-22" data-closes-time="18:00">
+          <div class="notice-meta"><span class="record-category">Tri-service · NDA and NA</span><span class="notice-state" hidden></span></div>
+          <h3 id="notice-title-nda-na-i-2027">National Defence Academy and Naval Academy Examination (I), 2027</h3>
+          <p class="notice-publisher">Union Public Service Commission</p>
+          <p class="notice-summary">This examination covers the Army, Navy and Air Force wings of the NDA and the Indian Naval Academy’s 10+2 entry. Candidates appearing for Class 12 can apply under the conditions in the notice.</p>
+          <dl class="notice-dates">
+            <div><dt>Published</dt><dd><time datetime="2026-12-02">2 Dec 2026</time></dd></div>
+            <div><dt>Applications from</dt><dd><time datetime="2026-12-02">2 Dec 2026</time></dd></div>
+            <div><dt>Deadline</dt><dd><time datetime="2026-12-22T18:00+05:30">22 Dec 2026, 18:00 IST</time></dd></div>
+          </dl>
+          <p class="reference-provenance"><span>Reviewed <time datetime="2026-12-04">4 Dec 2026</time></span><a href="https://upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf" target="_blank" rel="noopener noreferrer">UPSC NDA and NA (I) 2027 notification (PDF) <span aria-hidden="true">↗</span></a><a href="https://cms.upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-i-2027/" target="_blank" rel="noopener noreferrer">UPSC examination page and application dates <span aria-hidden="true">↗</span></a></p>
+          <p class="reference-provenance"><a href='/careers?exam=nda#eligibility-calculator'>Check NDA eligibility</a></p>
+        </article>
+        <article class="career-notice" id="notice-cds-i-2027" data-record tabindex="-1" aria-labelledby="notice-title-cds-i-2027" data-service="Tri-service" data-route="CDS" data-opens-on="2026-12-02" data-closes-on="2026-12-22" data-closes-time="18:00">
+          <div class="notice-meta"><span class="record-category">Tri-service · CDS</span><span class="notice-state" hidden></span></div>
+          <h3 id="notice-title-cds-i-2027">Combined Defence Services Examination (I), 2027</h3>
+          <p class="notice-publisher">Union Public Service Commission</p>
+          <p class="notice-summary">Graduate and final-year applicants can check the separate conditions for the Indian Military Academy, Indian Naval Academy, Air Force Academy and Officers’ Training Academy.</p>
+          <dl class="notice-dates">
+            <div><dt>Published</dt><dd><time datetime="2026-12-02">2 Dec 2026</time></dd></div>
+            <div><dt>Applications from</dt><dd><time datetime="2026-12-02">2 Dec 2026</time></dd></div>
+            <div><dt>Deadline</dt><dd><time datetime="2026-12-22T18:00+05:30">22 Dec 2026, 18:00 IST</time></dd></div>
+          </dl>
+          <p class="reference-provenance"><span>Reviewed <time datetime="2026-12-04">4 Dec 2026</time></span><a href="https://upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf" target="_blank" rel="noopener noreferrer">UPSC CDS (I) 2027 notification (PDF) <span aria-hidden="true">↗</span></a><a href="https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-i-2027/" target="_blank" rel="noopener noreferrer">UPSC CDS examination page and application dates <span aria-hidden="true">↗</span></a></p>
+          <p class="reference-provenance"><a href='/careers?exam=cds#eligibility-calculator'>Check CDS eligibility</a></p>
+        </article>
+        <article class="career-notice" id="notice-afcat-01-2027" data-record tabindex="-1" aria-labelledby="notice-title-afcat-01-2027" data-service="Air Force" data-route="AFCAT" data-opens-on="2026-11-12" data-opens-time="11:00" data-closes-on="2026-12-11" data-closes-time="23:30">
+          <div class="notice-meta"><span class="record-category">Air Force · AFCAT</span><span class="notice-state" hidden></span></div>
+          <h3 id="notice-title-afcat-01-2027">Air Force Common Admission Test (AFCAT) 01/2027</h3>
+          <p class="notice-publisher">Indian Air Force</p>
+          <p class="notice-summary">The Indian Air Force invites Indian citizens to apply for Flying and Ground Duty officer entries. Age and education requirements vary by branch. The notice also gives separate conditions for NCC Special Entry and GATE Score Entry.</p>
+          <dl class="notice-dates">
+            <div><dt>Published</dt><dd><time datetime="2026-11-11">11 Nov 2026</time></dd></div>
+            <div><dt>Applications from</dt><dd><time datetime="2026-11-12T11:00+05:30">12 Nov 2026, 11:00 IST</time></dd></div>
+            <div><dt>Deadline</dt><dd><time datetime="2026-12-11T23:30+05:30">11 Dec 2026, 23:30 IST</time></dd></div>
+          </dl>
+          <p class="reference-provenance"><span>Reviewed <time datetime="2026-11-21">21 Nov 2026</time></span><a href="https://careerairforce.gov.in/sites/default/files/2026-11/Notification-for-AFCAT-2027.pdf" target="_blank" rel="noopener noreferrer">Indian Air Force AFCAT 01/2027 notification (PDF) <span aria-hidden="true">↗</span></a><a href="https://afcat.edcil.co.in/" target="_blank" rel="noopener noreferrer">Official AFCAT application portal and dates <span aria-hidden="true">↗</span></a></p>
+        </article>
+        <article class="career-notice" id="notice-nda-na-ii-2026" data-record tabindex="-1" aria-labelledby="notice-title-nda-na-ii-2026" data-service="Tri-service" data-route="NDA and NA" data-closes-on="2026-06-11" data-closes-time="18:00">
+          <div class="notice-meta"><span class="record-category">Tri-service · NDA and NA</span><span class="notice-state" hidden></span></div>
+          <h3 id="notice-title-nda-na-ii-2026">National Defence Academy and Naval Academy Examination (II), 2026</h3>
+          <p class="notice-publisher">Union Public Service Commission</p>
+          <p class="notice-summary">The Army wing requires Class 12 or equivalent. The naval and air force entries require Physics, Chemistry and Mathematics at that level. The official exam page records the final application deadline.</p>
+          <dl class="notice-dates">
+            <div><dt>Published</dt><dd><time datetime="2026-05-20">20 May 2026</time></dd></div>
+            <div><dt>Deadline</dt><dd><time datetime="2026-06-11T18:00+05:30">11 Jun 2026, 18:00 IST</time></dd></div>
+          </dl>
+          <p class="reference-provenance"><span>Reviewed <time datetime="2026-11-21">21 Nov 2026</time></span><a href="https://www.upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-ii-2026/" target="_blank" rel="noopener noreferrer">UPSC NDA and NA Examination (II), 2026 notice and deadline <span aria-hidden="true">↗</span></a></p>
+        </article>
+        <article class="career-notice" id="notice-cds-ii-2026" data-record tabindex="-1" aria-labelledby="notice-title-cds-ii-2026" data-service="Tri-service" data-route="CDS" data-closes-on="2026-06-11" data-closes-time="18:00">
+          <div class="notice-meta"><span class="record-category">Tri-service · CDS</span><span class="notice-state" hidden></span></div>
+          <h3 id="notice-title-cds-ii-2026">Combined Defence Services Examination (II), 2026</h3>
+          <p class="notice-publisher">Union Public Service Commission</p>
+          <p class="notice-summary">This graduate-entry examination covers the Indian Military Academy, Indian Naval Academy, Air Force Academy and Officers’ Training Academy. Degree and subject requirements vary by academy. The official exam page records the final application deadline.</p>
+          <dl class="notice-dates">
+            <div><dt>Published</dt><dd><time datetime="2026-05-20">20 May 2026</time></dd></div>
+            <div><dt>Deadline</dt><dd><time datetime="2026-06-11T18:00+05:30">11 Jun 2026, 18:00 IST</time></dd></div>
+          </dl>
+          <p class="reference-provenance"><span>Reviewed <time datetime="2026-11-21">21 Nov 2026</time></span><a href="https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-ii-2026/" target="_blank" rel="noopener noreferrer">UPSC CDS Examination (II), 2026 notice and deadline <span aria-hidden="true">↗</span></a></p>
+        </article>
+        <article class="career-notice" id="notice-afcat-01-2026" data-record tabindex="-1" aria-labelledby="notice-title-afcat-01-2026" data-service="Air Force" data-route="AFCAT" data-opens-on="2025-11-17" data-opens-time="11:00" data-closes-on="2025-12-19" data-closes-time="23:30">
+          <div class="notice-meta"><span class="record-category">Air Force · AFCAT</span><span class="notice-state" hidden></span></div>
+          <h3 id="notice-title-afcat-01-2026">Air Force Common Admission Test (AFCAT) 01/2026</h3>
+          <p class="notice-publisher">Indian Air Force</p>
+          <p class="notice-summary">The revised Indian Air Force notice covers Flying and Ground Duty officer entries. Education and age requirements vary by branch. The notice also specifies the requirements for NCC Special Entry.</p>
+          <dl class="notice-dates">
+            <div><dt>Revised notice published</dt><dd><time datetime="2025-11-09">9 Nov 2025</time></dd></div>
+            <div><dt>Applications from</dt><dd><time datetime="2025-11-17T11:00+05:30">17 Nov 2025, 11:00 IST</time></dd></div>
+            <div><dt>Revised deadline</dt><dd><time datetime="2025-12-19T23:30+05:30">19 Dec 2025, 23:30 IST</time></dd></div>
+          </dl>
+          <div class="notice-amendment">
+            <h4>Deadline changes</h4><p>Original deadline <time datetime="2025-12-09">9 Dec 2025</time></p>
+            <ul role="list">
+              <li><p>Amendment published <time datetime="2025-11-09">9 Nov 2025</time></p><p>The Indian Air Force moved registration to 17 November–14 December 2025.</p><a href="https://www.careerairforce.gov.in/node/377" target="_blank" rel="noopener noreferrer">Indian Air Force AFCAT 01/2026 registration dates revision <span aria-hidden="true">↗</span></a></li>
+              <li><p>Portal captured <time datetime="2025-12-26">26 Dec 2025</time></p><p>The official AFCAT portal later extended registration through 19 December 2025 at 23:30 IST.</p><a href="https://web.archive.org/web/20251226075851/https://afcat.edcil.co.in/" target="_blank" rel="noopener noreferrer">Archived AFCAT portal registration extension <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+          <p class="reference-provenance"><span>Reviewed <time datetime="2026-11-21">21 Nov 2026</time></span><a href="https://afcat.edcil.co.in/assets/images/news/AFCAT_02_2025/Notification_AFCAT_01-2026.pdf" target="_blank" rel="noopener noreferrer">Indian Air Force AFCAT 01/2026 revised notification (PDF) <span aria-hidden="true">↗</span></a></p>
+        </article>
+        </div>
+        <p id="notice-empty" class="empty-state" hidden>No notices match these filters. Try clearing one or more filters.</p>
+    <!-- END notices -->
+      </section>
       <section class="section layout-container"><!-- GENERATED content -->
     <div id="career-grid" class="career-grid">
-        <article class="career-card">
-          <span class="career-card__type">01 · After Class XII</span>
-          <h2>NDA &amp; NA</h2><p>A widely known officer-entry route conducted through the Union Public Service Commission. Requirements and dates are defined by the current notification.</p><span class="career-card__route">UPSC examination → selection process → academy training</span>
+        <article class="career-card" id="career-nda" data-record tabindex="-1" aria-labelledby="career-label-nda">
+          <span class="record-category">After Class XII</span>
+          <h2 id="career-label-nda">NDA &amp; NA</h2><p>A widely known officer-entry route conducted through the Union Public Service Commission. Requirements and dates are defined by the current notification.</p><p class="career-card__route">UPSC examination → selection process → academy training</p>
           <details class="record-details" data-title="NDA &amp; NA" data-eyebrow="After Class XII">
             <summary aria-label="Open guidance for NDA &amp; NA">Open guidance</summary>
-            <div class="record-details__copy"><p>A widely known officer-entry route conducted through the Union Public Service Commission. Requirements and dates are defined by the current notification.</p><dl><dt>Typical route</dt><dd>UPSC examination → selection process → academy training</dd><dt>Important</dt><dd>Check the applicable official notice for eligibility, dates, selection requirements and vacancies.</dd></dl><p><a href="https://www.upsc.gov.in/active-examinations/" target="_blank" rel="noopener noreferrer">UPSC examination notices <span aria-hidden="true">↗</span></a></p></div>
+            <div class="record-details__copy"><p>A widely known officer-entry route conducted through the Union Public Service Commission. Requirements and dates are defined by the current notification.</p><dl><dt>Typical route</dt><dd>UPSC examination → selection process → academy training</dd><dt>Official notice</dt><dd>Check the applicable official notice for eligibility, dates, selection requirements and vacancies.</dd></dl><p><a href="https://www.upsc.gov.in/active-examinations/" target="_blank" rel="noopener noreferrer">UPSC examination notices <span aria-hidden="true">↗</span></a></p></div>
           </details>
         </article>
-        <article class="career-card">
-          <span class="career-card__type">02 · After graduation</span>
-          <h2>CDS</h2><p>The Combined Defence Services Examination is an officer-entry pathway for graduates. Check the current notification for programme-specific requirements.</p><span class="career-card__route">UPSC examination → selection process → service academy</span>
+        <article class="career-card" id="career-cds" data-record tabindex="-1" aria-labelledby="career-label-cds">
+          <span class="record-category">After graduation</span>
+          <h2 id="career-label-cds">CDS</h2><p>The Combined Defence Services Examination is an officer-entry pathway for graduates. Check the current notification for programme-specific requirements.</p><p class="career-card__route">UPSC examination → selection process → service academy</p>
           <details class="record-details" data-title="CDS" data-eyebrow="After graduation">
             <summary aria-label="Open guidance for CDS">Open guidance</summary>
-            <div class="record-details__copy"><p>The Combined Defence Services Examination is an officer-entry pathway for graduates. Check the current notification for programme-specific requirements.</p><dl><dt>Typical route</dt><dd>UPSC examination → selection process → service academy</dd><dt>Important</dt><dd>Check the applicable official notice for eligibility, dates, selection requirements and vacancies.</dd></dl><p><a href="https://www.upsc.gov.in/active-examinations/" target="_blank" rel="noopener noreferrer">UPSC examination notices <span aria-hidden="true">↗</span></a></p></div>
+            <div class="record-details__copy"><p>The Combined Defence Services Examination is an officer-entry pathway for graduates. Check the current notification for programme-specific requirements.</p><dl><dt>Typical route</dt><dd>UPSC examination → selection process → service academy</dd><dt>Official notice</dt><dd>Check the applicable official notice for eligibility, dates, selection requirements and vacancies.</dd></dl><p><a href="https://www.upsc.gov.in/active-examinations/" target="_blank" rel="noopener noreferrer">UPSC examination notices <span aria-hidden="true">↗</span></a></p></div>
           </details>
         </article>
-        <article class="career-card">
-          <span class="career-card__type">03 · Air Force route</span>
-          <h2>AFCAT</h2><p>The Air Force Common Admission Test is a recruitment route presented on the official Indian Air Force careers portal. Details are notification-specific.</p><span class="career-card__route">Current notification → selection process → training</span>
+        <article class="career-card" id="career-afcat" data-record tabindex="-1" aria-labelledby="career-label-afcat">
+          <span class="record-category">Air Force route</span>
+          <h2 id="career-label-afcat">AFCAT</h2><p>The Air Force Common Admission Test is a recruitment route presented on the official Indian Air Force careers portal. Details are notification-specific.</p><p class="career-card__route">Current notification → selection process → training</p>
           <details class="record-details" data-title="AFCAT" data-eyebrow="Air Force route">
             <summary aria-label="Open guidance for AFCAT">Open guidance</summary>
-            <div class="record-details__copy"><p>The Air Force Common Admission Test is a recruitment route presented on the official Indian Air Force careers portal. Details are notification-specific.</p><dl><dt>Typical route</dt><dd>Current notification → selection process → training</dd><dt>Important</dt><dd>Check the applicable official notice for eligibility, dates, selection requirements and vacancies.</dd></dl><p><a href="https://www.careerairforce.gov.in/" target="_blank" rel="noopener noreferrer">Indian Air Force careers <span aria-hidden="true">↗</span></a></p></div>
+            <div class="record-details__copy"><p>The Air Force Common Admission Test is a recruitment route presented on the official Indian Air Force careers portal. Details are notification-specific.</p><dl><dt>Typical route</dt><dd>Current notification → selection process → training</dd><dt>Official notice</dt><dd>Check the applicable official notice for eligibility, dates, selection requirements and vacancies.</dd></dl><p><a href="https://www.careerairforce.gov.in/" target="_blank" rel="noopener noreferrer">Indian Air Force careers <span aria-hidden="true">↗</span></a></p></div>
           </details>
         </article>
-        <article class="career-card">
-          <span class="career-card__type">04 · NCC route</span>
-          <h2>NCC special entry</h2><p>Some services publish NCC-linked officer-entry opportunities. Their availability and criteria may change, so use official service notices.</p><span class="career-card__route">Current notice → selection process → training</span>
+        <article class="career-card" id="career-ncc" data-record tabindex="-1" aria-labelledby="career-label-ncc">
+          <span class="record-category">NCC route</span>
+          <h2 id="career-label-ncc">NCC special entry</h2><p>Some services publish NCC-linked officer-entry opportunities. Their availability and criteria may change, so use official service notices.</p><p class="career-card__route">Current notice → selection process → training</p>
           <details class="record-details" data-title="NCC special entry" data-eyebrow="NCC route">
             <summary aria-label="Open guidance for NCC special entry">Open guidance</summary>
-            <div class="record-details__copy"><p>Some services publish NCC-linked officer-entry opportunities. Their availability and criteria may change, so use official service notices.</p><dl><dt>Typical route</dt><dd>Current notice → selection process → training</dd><dt>Important</dt><dd>Check the applicable official notice for eligibility, dates, selection requirements and vacancies.</dd></dl><p><a href="https://www.joinindianarmy.nic.in/" target="_blank" rel="noopener noreferrer">Join Indian Army <span aria-hidden="true">↗</span></a></p></div>
+            <div class="record-details__copy"><p>Some services publish NCC-linked officer-entry opportunities. Their availability and criteria may change, so use official service notices.</p><dl><dt>Typical route</dt><dd>Current notice → selection process → training</dd><dt>Official notice</dt><dd>Check the applicable official notice for eligibility, dates, selection requirements and vacancies.</dd></dl><p><a href="https://www.joinindianarmy.nic.in/" target="_blank" rel="noopener noreferrer">Join Indian Army <span aria-hidden="true">↗</span></a></p></div>
           </details>
         </article>
-        <article class="career-card">
-          <span class="career-card__type">05 · Navy route</span>
-          <h2>Navy officer entries</h2><p>The Indian Navy publishes entry information and eligibility criteria through its official recruitment portal and notifications.</p><span class="career-card__route">Service notice → selection process → training</span>
+        <article class="career-card" id="career-navy" data-record tabindex="-1" aria-labelledby="career-label-navy">
+          <span class="record-category">Navy route</span>
+          <h2 id="career-label-navy">Navy officer entries</h2><p>The Indian Navy publishes entry information and eligibility criteria through its official recruitment portal and notifications.</p><p class="career-card__route">Service notice → selection process → training</p>
           <details class="record-details" data-title="Navy officer entries" data-eyebrow="Navy route">
             <summary aria-label="Open guidance for Navy officer entries">Open guidance</summary>
-            <div class="record-details__copy"><p>The Indian Navy publishes entry information and eligibility criteria through its official recruitment portal and notifications.</p><dl><dt>Typical route</dt><dd>Service notice → selection process → training</dd><dt>Important</dt><dd>Check the applicable official notice for eligibility, dates, selection requirements and vacancies.</dd></dl><p><a href="https://www.joinindiannavy.gov.in/" target="_blank" rel="noopener noreferrer">Join Indian Navy <span aria-hidden="true">↗</span></a></p></div>
+            <div class="record-details__copy"><p>The Indian Navy publishes entry information and eligibility criteria through its official recruitment portal and notifications.</p><dl><dt>Typical route</dt><dd>Service notice → selection process → training</dd><dt>Official notice</dt><dd>Check the applicable official notice for eligibility, dates, selection requirements and vacancies.</dd></dl><p><a href="https://www.joinindiannavy.gov.in/" target="_blank" rel="noopener noreferrer">Join Indian Navy <span aria-hidden="true">↗</span></a></p></div>
           </details>
         </article>
-        <article class="career-card">
-          <span class="career-card__type">06 · Army route</span>
-          <h2>Army officer entries</h2><p>The Indian Army recruitment portal provides current notices and official updates for applicable officer entries.</p><span class="career-card__route">Service notice → selection process → training</span>
+        <article class="career-card" id="career-army" data-record tabindex="-1" aria-labelledby="career-label-army">
+          <span class="record-category">Army route</span>
+          <h2 id="career-label-army">Army officer entries</h2><p>The Indian Army recruitment portal provides current notices and official updates for applicable officer entries.</p><p class="career-card__route">Service notice → selection process → training</p>
           <details class="record-details" data-title="Army officer entries" data-eyebrow="Army route">
             <summary aria-label="Open guidance for Army officer entries">Open guidance</summary>
-            <div class="record-details__copy"><p>The Indian Army recruitment portal provides current notices and official updates for applicable officer entries.</p><dl><dt>Typical route</dt><dd>Service notice → selection process → training</dd><dt>Important</dt><dd>Check the applicable official notice for eligibility, dates, selection requirements and vacancies.</dd></dl><p><a href="https://www.joinindianarmy.nic.in/" target="_blank" rel="noopener noreferrer">Join Indian Army <span aria-hidden="true">↗</span></a></p></div>
+            <div class="record-details__copy"><p>The Indian Army recruitment portal provides current notices and official updates for applicable officer entries.</p><dl><dt>Typical route</dt><dd>Service notice → selection process → training</dd><dt>Official notice</dt><dd>Check the applicable official notice for eligibility, dates, selection requirements and vacancies.</dd></dl><p><a href="https://www.joinindianarmy.nic.in/" target="_blank" rel="noopener noreferrer">Join Indian Army <span aria-hidden="true">↗</span></a></p></div>
           </details>
         </article>
       </div>
     <!-- END content --></section>
-      <section class="section section--contrast" data-enhance hidden><div class="layout-container career-path"><div><p class="eyebrow">Career path explorer</p><h2>Start with your present stage.</h2><p id="career-route-copy" role="status">Choose a stage for a general next step. This is guidance, not an eligibility decision.</p></div><div class="path-steps" id="career-steps" role="group" aria-label="Choose your present stage"><button type="button" aria-pressed="false" data-stage="school"><b>01</b> In or after Class XII</button><button type="button" aria-pressed="false" data-stage="graduate"><b>02</b> Graduate / final year</button><button type="button" aria-pressed="false" data-stage="official"><b>03</b> Ready to check notices</button></div></div></section>
-      <section class="section layout-container official-links"><p class="eyebrow">Verify before you apply</p><h2>Use the official source for every decision.</h2><!-- GENERATED sources -->
+      <section class="section layout-container" data-enhance hidden>
+        <div class="career-path">
+          <div><h2>Where should I start?</h2>
+            <p id="career-route-copy" role="status">Choose the stage that best fits you for a general next step.</p>
+          </div>
+          <div class="path-steps" id="career-steps" role="group" aria-label="Choose your present stage">
+            <button type="button" aria-pressed="false" data-stage="school">In or after Class XII</button>
+            <button type="button" aria-pressed="false" data-stage="graduate">Graduate or final year</button>
+            <button type="button" aria-pressed="false" data-stage="official">Ready to check notices</button>
+          </div>
+        </div>
+      </section>
+      <section class="section layout-container official-links"><h2>Official recruitment sources</h2><p>Confirm eligibility, deadlines and application instructions in the applicable notice.</p><!-- GENERATED sources -->
     <div><a href="https://www.upsc.gov.in/active-examinations/" target="_blank" rel="noopener noreferrer">UPSC examination notices <span aria-hidden="true">↗</span></a><a href="https://www.joinindianarmy.nic.in/" target="_blank" rel="noopener noreferrer">Join Indian Army <span aria-hidden="true">↗</span></a><a href="https://www.joinindiannavy.gov.in/" target="_blank" rel="noopener noreferrer">Join Indian Navy <span aria-hidden="true">↗</span></a><a href="https://www.careerairforce.gov.in/" target="_blank" rel="noopener noreferrer">Indian Air Force careers <span aria-hidden="true">↗</span></a></div>
     <!-- END sources --></section>
     </main>
@@ -91,9 +401,9 @@
     <footer class="site-footer">
       <div class="layout-container">
         <div class="footer-grid">
-          <div><a class="brand" href="index.html" aria-label="Defence Command home"><span class="brand__mark" aria-hidden="true"></span><span>Defence Command</span></a><p class="footer-lede">An educational frontend project for learning about India’s armed forces, public defence information and officer-career pathways.</p></div>
-          <div><p class="footer-title">Explore</p><div class="footer-links"><a href="forces.html">Armed forces</a><a href="ranks.html">Rank explorer</a><a href="equipment.html">Equipment</a><a href="history.html">History</a></div></div>
-          <div><p class="footer-title">Important</p><div class="footer-links"><a href="careers.html">Career pathways</a><a href="about.html">Project &amp; sources</a><a href="https://www.mod.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Defence <span aria-hidden="true">↗</span></a></div></div>
+          <div><a aria-label='Defence Command home' class='brand' href='/'><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Defence Command</span></a><p class="footer-lede">An independent educational reference for India’s armed forces.</p></div>
+          <div><p class="footer-title">Explore</p><div class="footer-links"><a href='/updates'>Public updates</a><a href='/forces'>Armed forces</a><a href='/ranks'>Rank explorer</a><a href='/equipment'>Equipment</a><a href='/history'>History</a></div></div>
+          <div><p class="footer-title">Project and sources</p><div class="footer-links"><a href='/careers'>Career pathways</a><a href='/about'>Project &amp; sources</a><a href="https://www.mod.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Defence <span aria-hidden="true">↗</span></a></div></div>
         </div>
         <div class="footer-bottom"><span>© Defence Command</span><span>Independent educational project · Unaffiliated with government or the armed forces</span></div>
       </div>

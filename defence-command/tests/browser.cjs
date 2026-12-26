@@ -18,7 +18,7 @@ async function run() {
     const nav = page.getByRole('navigation', { name: 'Primary navigation' });
     assert.equal(await nav.count(), 0);
     await menu.press('Enter');
-    assert.equal(await nav.getByRole('link').count(), 7);
+    assert.equal(await nav.getByRole('link').count(), 8);
     await page.keyboard.press('Escape');
     assert.equal(await nav.count(), 0);
     assert.ok(await menu.evaluate(element => element === document.activeElement));
@@ -56,7 +56,7 @@ async function run() {
     const noScript = await browser.newContext({ javaScriptEnabled: false });
     const staticPage = await noScript.newPage();
     await staticPage.goto(base + '/ranks.html');
-    assert.equal(await staticPage.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link').count(), 7);
+    assert.equal(await staticPage.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link').count(), 8);
     assert.equal(await staticPage.locator('.rank-card:visible').count(), 27);
     await staticPage.getByText('Open note', { exact: true }).first().click();
     assert.equal(await staticPage.locator('details[open]').count(), 1);

@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+  <head prefix="og: https://ogp.me/ns#">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- GENERATED metadata -->
+    <title>Public updates — Defence Command</title>
+    <meta name="description" content="Search Indian Army announcements and Ministry of Defence releases, with publication dates and links to the original sources." />
+    <link rel="canonical" href="https://defence-command.netlify.app/updates" />
+    <link rel="icon" href="assets/images/defence-command-icon.png" type="image/png" sizes="32x32" />
+    <meta property="og:title" content="Public updates — Defence Command" />
+    <meta property="og:description" content="Search Indian Army announcements and Ministry of Defence releases, with publication dates and links to the original sources." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://defence-command.netlify.app/updates" />
+    <meta property="og:site_name" content="Defence Command" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content="https://defence-command.netlify.app/assets/images/defence-command-hero.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta property="og:image:alt" content="Illustration of a uniformed figure overlooking the sea at sunset, with a ship and an aircraft in the distance." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Public updates — Defence Command" />
+    <meta name="twitter:description" content="Search Indian Army announcements and Ministry of Defence releases, with publication dates and links to the original sources." />
+    <meta name="twitter:image" content="https://defence-command.netlify.app/assets/images/defence-command-hero.jpg" />
+    <meta name="twitter:image:alt" content="Illustration of a uniformed figure overlooking the sea at sunset, with a ship and an aircraft in the distance." />
+    <!-- END metadata -->
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/data.js" defer></script>
+    <script src="js/shell.js" defer></script>
+    <script src="js/updates-model.js" defer></script>
+    <script src="js/updates.js" defer blocking="render"></script>
+    <script src="js/app.js" defer></script>
+  </head>
+  <body data-page="updates">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <!-- GENERATED header -->
+    <header class="site-header">
+      <div class="site-header__inner layout-container">
+        <a aria-label='Defence Command home' class='brand' href='/'><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Defence Command</span></a>
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+          <a href='/'>Home</a>
+          <a aria-current='page' href='/updates'>Updates</a>
+          <a href='/forces'>Forces</a>
+          <a href='/ranks'>Ranks</a>
+          <a href='/equipment'>Equipment</a>
+          <a href='/history'>History</a>
+          <a href='/careers'>Careers</a>
+          <a href='/about'>About</a>
+        </nav>
+        <div class="header-actions">
+          <button class="icon-button global-search" type="button" aria-label="Search Defence Command" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" hidden><span class="search-icon" aria-hidden="true"></span><span class="search-label">Search</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+          <button class="icon-button theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☾</span></button>
+          <button class="icon-button nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation" hidden><span aria-hidden="true">☰</span></button>
+        </div>
+      </div>
+    </header>
+    <!-- END header -->
+    <main id="main-content" tabindex="-1">
+      <section class="page-hero">
+        <div class="layout-container page-hero__inner">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href='/'>Home</a><span aria-hidden="true">/</span><span>Public updates</span></nav>
+          <h1>Public updates</h1>
+          <p>Browse Indian Army announcements and Ministry of Defence releases from the Press Information Bureau (PIB).</p>
+        </div>
+      </section>
+      <section class="section layout-container" aria-label="Curated releases">
+        <div class="updates-toolbar">
+          <div class="updates-toolbar__details">
+            <span id="updates-edition" class="updates-edition"><!-- GENERATED edition -->
+    Editorial digest
+    <!-- END edition --></span>
+            <p class="updates-reviewed">Sources reviewed <!-- GENERATED reviewed -->
+    <time id="updates-reviewed" datetime="2026-12-25">25 Dec 2026</time>
+    <!-- END reviewed --></p>
+          </div>
+          <button id="check-edition" class="updates-check" type="button" aria-controls="updates-list" hidden>Check for a newer edition</button>
+        </div>
+        <p id="updates-status" class="updates-status" role="status" hidden></p>
+        <form id="updates-filters" class="dashboard-filters" aria-label="Filter releases" hidden>
+          <div class="dashboard-filters__controls">
+            <label class="search-field dashboard-filters__query">Search releases<input id="updates-query" type="search" placeholder="Title, topic or summary" /></label>
+            <label class="select-field">Topic<select id="updates-topic"><option value="">All topics</option></select></label>
+            <label class="select-field">Source<select id="updates-source"><option value="">All sources</option></select></label>
+            <label class="search-field">From date<input id="updates-from" type="date" aria-describedby="updates-date-scope" /></label>
+            <label class="search-field">To date<input id="updates-to" type="date" aria-describedby="updates-date-scope" /></label>
+          </div>
+          <div class="dashboard-filters__footer">
+            <p id="updates-date-scope">Date filters use India Standard Time (IST).</p>
+            <button id="updates-reset" class="text-button" type="button">Clear filters</button>
+          </div>
+          <p id="updates-filter-error" class="updates-status dashboard-filters__error" role="status" hidden></p>
+        </form>
+        <div class="updates-dashboard">
+          <section class="updates-dashboard__results" aria-labelledby="updates-results-heading">
+            <div class="updates-dashboard__heading">
+              <h2 id="updates-results-heading" tabindex="-1">Releases</h2>
+              <p id="updates-results" class="result-count" role="status" hidden></p>
+            </div>
+            <!-- GENERATED content -->
+    <div id="updates-list" class="updates-grid">
+        <article class="update-card" id="pib-2355199" aria-labelledby="pib-2355199-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Maritime security</span><time datetime="2026-12-25T12:22+05:30">25 Dec 2026, 12:22 IST</time></div>
+          <h3 id="pib-2355199-title">DRDO’s autonomous underwater vehicle completes deep-dive trials</h3>
+          <p class="update-card__summary">Over three days in the Arabian Sea, the High Endurance Autonomous Underwater Vehicle (HEAUV) navigated using an Indian-developed autopilot and mapped the seabed with sonar. DRDO plans further trials at greater depths.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355199&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about DRDO’s autonomous underwater vehicle completes deep-dive trials">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2354500" aria-labelledby="pib-2354500-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Education</span><time datetime="2026-12-24T13:42+05:30">24 Dec 2026, 13:42 IST</time></div>
+          <h3 id="pib-2354500-title">New Garud commandos earn their maroon berets</h3>
+          <p class="update-card__summary">The Indian Air Force’s newest special forces operators completed training at the Garud Regimental Training Centre. Air Marshal George Thomas presented each graduate with a maroon beret, a Garud Proficiency Badge and Special Forces tabs.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354500&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about New Garud commandos earn their maroon berets">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2354123" aria-labelledby="pib-2354123-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Appointments</span><time datetime="2026-12-23T19:16+05:30">23 Dec 2026, 19:16 IST</time></div>
+          <h3 id="pib-2354123-title">Vice Admiral Anil Jaggi takes charge as Chief of Staff, Western Naval Command</h3>
+          <p class="update-card__summary">Jaggi took up the post on 21 December after serving as Commandant of the National Defence Academy. A navigation specialist, he previously commanded the missile vessel INS Veer and the frigate INS Sahyadri.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354123&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Vice Admiral Anil Jaggi takes charge as Chief of Staff, Western Naval Command">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2353925" aria-labelledby="pib-2353925-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Industry</span><time datetime="2026-12-23T17:26+05:30">23 Dec 2026, 17:26 IST</time></div>
+          <h3 id="pib-2353925-title">Indian Air Force reviews ways to extend aircraft service life</h3>
+          <p class="update-card__summary">At a conference in Nagpur, Maintenance Command briefed Air Chief Marshal Ashutosh Dixit on efforts to improve aircraft reliability and reduce reliance on overseas manufacturers. Dixit called for faster repairs and more maintenance work using technology developed in India.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2353925&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Indian Air Force reviews ways to extend aircraft service life">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2353124" aria-labelledby="pib-2353124-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Maritime security</span><time datetime="2026-12-22T17:01+05:30">22 Dec 2026, 17:01 IST</time></div>
+          <h3 id="pib-2353124-title">Indian Navy to get two Shakti electronic warfare systems</h3>
+          <p class="update-card__summary">The Ministry of Defence signed a contract worth about ₹440 crore with Bharat Electronics Limited. Developed in India, Shakti helps warships identify radar signals and defend against anti-ship missiles.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2353124&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Indian Navy to get two Shakti electronic warfare systems">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2353100" aria-labelledby="pib-2353100-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Education</span><time datetime="2026-12-22T16:37+05:30">22 Dec 2026, 16:37 IST</time></div>
+          <h3 id="pib-2353100-title">Indian Air Force inducts the HTT-40 ‘Ankur’ basic trainer</h3>
+          <p class="update-card__summary">The aircraft entered service at the Flight Instructors’ School in Tambaram, where the Air Force also opened a simulator. Hindustan Aeronautics designed Ankur for the first stage of pilot training, before trainees move on to jets.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2353100&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Indian Air Force inducts the HTT-40 ‘Ankur’ basic trainer">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2351841" aria-labelledby="pib-2351841-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Shipbuilding</span><time datetime="2026-12-19T14:37+05:30">19 Dec 2026, 14:37 IST</time></div>
+          <h3 id="pib-2351841-title">Indian Navy commissions INS Amini and diving support craft DSC A22</h3>
+          <p class="update-card__summary">Both Indian-built vessels entered service in Visakhapatnam on 18 December. INS Amini specialises in anti-submarine warfare in shallow waters. DSC A22 supports divers who inspect ships, make underwater repairs and carry out salvage work.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351841&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Indian Navy commissions INS Amini and diving support craft DSC A22">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2351793" aria-labelledby="pib-2351793-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Maritime security</span><time datetime="2026-12-19T12:31+05:30">19 Dec 2026, 12:31 IST</time></div>
+          <h3 id="pib-2351793-title">Indian Navy helps Mauritius seize drugs worth over ₹500 crore</h3>
+          <p class="update-card__summary">The crew of INS Ikshak and the Mauritius National Coast Guard recovered about 360 kg of crystal methamphetamine at sea. India’s Ministry of Defence put the value of the seizure at more than ₹500 crore.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351793&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Indian Navy helps Mauritius seize drugs worth over ₹500 crore">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2351320" aria-labelledby="pib-2351320-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Diplomacy</span><time datetime="2026-12-18T13:31+05:30">18 Dec 2026, 13:31 IST</time></div>
+          <h3 id="pib-2351320-title">India and the US sign submarine rescue agreement</h3>
+          <p class="update-card__summary">If a submarine from either country is in distress, the Indian Navy and the US Navy can now draw on each other’s rescue equipment and coordinate efforts to bring the crew to safety.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351320&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about India and the US sign submarine rescue agreement">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2350543" aria-labelledby="pib-2350543-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Air mobility</span><time datetime="2026-12-16T19:49+05:30">16 Dec 2026, 19:49 IST</time></div>
+          <h3 id="pib-2350543-title">Indian Air Force airlifts Zorawar light tank to Leh</h3>
+          <p class="update-card__summary">A C-17 Globemaster III carried the light tank to the Himalayas. The Defence Research and Development Organisation designed Zorawar to be lighter than conventional main battle tanks, making it easier to transport by air.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2350543&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Indian Air Force airlifts Zorawar light tank to Leh">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2350181" aria-labelledby="pib-2350181-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Heritage</span><time datetime="2026-12-16T11:38+05:30">16 Dec 2026, 11:38 IST</time></div>
+          <h3 id="pib-2350181-title">Vijay Diwas marks 55 years since India’s 1971 victory</h3>
+          <p class="update-card__summary">President Droupadi Murmu led tributes to those who served in the 1971 war. Defence Minister Rajnath Singh and the three service chiefs laid wreaths at the National War Memorial in New Delhi.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2350181&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Vijay Diwas marks 55 years since India’s 1971 victory">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2349045" aria-labelledby="pib-2349045-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Industry</span><time datetime="2026-12-13T14:43+05:30">13 Dec 2026, 14:43 IST</time></div>
+          <h3 id="pib-2349045-title">₹500 crore for new military drone research centre at IIT Kanpur</h3>
+          <p class="update-card__summary">The Ministry of Defence approved the initial funding for the National Military Drone Technology Hub. Researchers, start-ups and the armed forces will work together on drones and ways to counter them.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349045&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about ₹500 crore for new military drone research centre at IIT Kanpur">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2348742" aria-labelledby="pib-2348742-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Education</span><time datetime="2026-12-12T13:39+05:30">12 Dec 2026, 13:39 IST</time></div>
+          <h3 id="pib-2348742-title">Indian Air Force commissions 252 new officers at Dundigal</h3>
+          <p class="update-card__summary">The new officers include 53 women who completed training alongside their peers in the flying and ground duty branches at the Air Force Academy. Seven Navy officers and four Coast Guard officers also earned their wings.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348742&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Indian Air Force commissions 252 new officers at Dundigal">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2348740" aria-labelledby="pib-2348740-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Industry</span><time datetime="2026-12-12T13:35+05:30">12 Dec 2026, 13:35 IST</time></div>
+          <h3 id="pib-2348740-title">India unveils SHER, its first fully Indian-made AK-203 rifle</h3>
+          <p class="update-card__summary">In Amethi, Indo-Russian Rifles handed over SHER, an AK-203 made entirely from Indian components. Large-scale production of this version depends on the outcome of Indian Army trials.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348740&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about India unveils SHER, its first fully Indian-made AK-203 rifle">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2346791" aria-labelledby="pib-2346791-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Welfare</span><time datetime="2026-12-07T21:08+05:30">7 Dec 2026, 21:08 IST</time></div>
+          <h3 id="pib-2346791-title">Armed Forces Flag Day puts veterans and their families in focus</h3>
+          <p class="update-card__summary">On 7 December, Defence Minister Rajnath Singh appealed for contributions to the Armed Forces Flag Day Fund. The ministry reported that more than 69,000 people received about ₹171 crore in welfare assistance in 2025–26.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346791&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Armed Forces Flag Day puts veterans and their families in focus">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2346720" aria-labelledby="pib-2346720-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Appointments</span><time datetime="2026-12-07T18:54+05:30">7 Dec 2026, 18:54 IST</time></div>
+          <h3 id="pib-2346720-title">Khushboo Gupta becomes the first woman to lead an IAF operational flying unit</h3>
+          <p class="update-card__summary">Wing Commander Khushboo Gupta took command of an Indian Air Force helicopter unit. A qualified flying instructor, she has logged more than 4,200 flying hours since joining the helicopter branch in 2007.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346720&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Khushboo Gupta becomes the first woman to lead an IAF operational flying unit">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2346691" aria-labelledby="pib-2346691-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Veterans</span><time datetime="2026-12-07T18:06+05:30">7 Dec 2026, 18:06 IST</time></div>
+          <h3 id="pib-2346691-title">New Delhi to host a veterans’ welfare meeting on 8 December</h3>
+          <p class="update-card__summary">The Kendriya Sainik Board will bring companies, veterans and serving personnel together to discuss funding for former service members and their dependants. Defence Minister Rajnath Singh will recognise major corporate donors at the event.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346691&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about New Delhi to host a veterans’ welfare meeting on 8 December">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2346604" aria-labelledby="pib-2346604-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Industry</span><time datetime="2026-12-07T16:49+05:30">7 Dec 2026, 16:49 IST</time></div>
+          <h3 id="pib-2346604-title">India outlines 2029 production and export targets at Hyderabad’s first Raksha Expo</h3>
+          <p class="update-card__summary">At the Invest Telangana Global Summit, Rajnath Singh set out India’s goals for annual defence production of US$32.35 billion and exports of US$5.38 billion by 2029. He invited Indian and overseas firms to develop and manufacture products together.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346604&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about India outlines 2029 production and export targets at Hyderabad’s first Raksha Expo">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2346403" aria-labelledby="pib-2346403-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Shipbuilding</span><time datetime="2026-12-06T18:00+05:30">6 Dec 2026, 18:00 IST</time></div>
+          <h3 id="pib-2346403-title">Navy schedules Mumbai ceremony for its second India-built diving support craft</h3>
+          <p class="update-card__summary">The Indian Navy plans to commission the vessel on 8 December. Kolkata’s Titagarh Naval Systems is building five of these craft to support divers, underwater inspections and salvage work.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346403&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Navy schedules Mumbai ceremony for its second India-built diving support craft">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2346015" aria-labelledby="pib-2346015-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Infrastructure</span><time datetime="2026-12-05T17:31+05:30">5 Dec 2026, 17:31 IST</time></div>
+          <h3 id="pib-2346015-title">Project Himank marks its 42nd Raising Day in Leh</h3>
+          <p class="update-card__summary">The Border Roads Organisation honoured fallen colleagues at a ceremony on 4 December. Since 1985, Project Himank has maintained roads that help people in remote parts of Ladakh reach schools, healthcare facilities and markets.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346015&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Project Himank marks its 42nd Raising Day in Leh">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2345940" aria-labelledby="pib-2345940-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Industry</span><time datetime="2026-12-05T12:07+05:30">5 Dec 2026, 12:07 IST</time></div>
+          <h3 id="pib-2345940-title">Air Force meets more than 60 industry partners in Lucknow</h3>
+          <p class="update-card__summary">Startups and smaller companies joined the Indian Air Force’s eighth industry outreach event. Ahead of the meeting, specialists briefed participants on aerospace design programmes, certification and quality checks.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345940&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Air Force meets more than 60 industry partners in Lucknow">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2345802" aria-labelledby="pib-2345802-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Diplomacy</span><time datetime="2026-12-04T19:12+05:30">4 Dec 2026, 19:12 IST</time></div>
+          <h3 id="pib-2345802-title">Diplomats from 93 countries attend Aero India 2027 briefing</h3>
+          <p class="update-card__summary">Around 120 diplomatic representatives met in New Delhi on 4 December. Rajnath Singh invited government and industry leaders to the 16th Aero India, scheduled for 8–12 February 2027 in Yelahanka, Bengaluru.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345802&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Diplomats from 93 countries attend Aero India 2027 briefing">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2345844" aria-labelledby="pib-2345844-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Public events</span><time datetime="2026-12-04T16:35+05:30">4 Dec 2026, 16:35 IST</time></div>
+          <h3 id="pib-2345844-title">Nausena Bhawan hosts its first Navy Day ceremony in New Delhi</h3>
+          <p class="update-card__summary">Admiral Krishna Swaminathan presented the Nao Sena Medal for gallantry to three recipients on 4 December. He also awarded ten unit citations, recognising four shore establishments and six operational units.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345844&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Nausena Bhawan hosts its first Navy Day ceremony in New Delhi">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2345584" aria-labelledby="pib-2345584-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Public events</span><time datetime="2026-12-04T08:20+05:30">4 Dec 2026, 08:20 IST</time></div>
+          <h3 id="pib-2345584-title">Kochi celebrates Navy Day at Ernakulam Wharf</h3>
+          <p class="update-card__summary">On 3 December, spectators watched naval flypasts and a search-and-rescue demonstration. Young Sea Cadets danced the Sailors’ Hornpipe, and the celebrations closed with illuminated ships and a drone show.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345584&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Kochi celebrates Navy Day at Ernakulam Wharf">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2345331" aria-labelledby="pib-2345331-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Diplomacy</span><time datetime="2026-12-03T19:33+05:30">3 Dec 2026, 19:33 IST</time></div>
+          <h3 id="pib-2345331-title">India and Tanzania hold defence talks in Jaipur</h3>
+          <p class="update-card__summary">Delegates reviewed military training and maritime security during three days of talks. They also discussed closer cooperation in military medicine, and the Tanzanian delegation visited a military hospital in Jaipur.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345331&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about India and Tanzania hold defence talks in Jaipur">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2345135" aria-labelledby="pib-2345135-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Public events</span><time datetime="2026-12-03T15:11+05:30">3 Dec 2026, 15:11 IST</time></div>
+          <h3 id="pib-2345135-title">Defence ministry announces diplomatic briefing for Aero India 2027</h3>
+          <p class="update-card__summary">The ministry scheduled a 4 December roundtable in New Delhi to brief representatives from about 95 countries on plans for the air show. Bengaluru will host the exhibition from 8 to 12 February 2027.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345135&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Defence ministry announces diplomatic briefing for Aero India 2027">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2344846" aria-labelledby="pib-2344846-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Appointments</span><time datetime="2026-12-02T17:45+05:30">2 Dec 2026, 17:45 IST</time></div>
+          <h3 id="pib-2344846-title">Dr Jagannath Nayak takes charge as DRDO chairman</h3>
+          <p class="update-card__summary">Nayak took office at the Defence Research and Development Organisation on 2 December. He has more than 35 years of research experience and has served as a visiting professor at IISc Bengaluru and IIT Madras.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2344846&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Dr Jagannath Nayak takes charge as DRDO chairman">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2344962" aria-labelledby="pib-2344962-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Shipbuilding</span><time datetime="2026-12-02T16:30+05:30">2 Dec 2026, 16:30 IST</time></div>
+          <h3 id="pib-2344962-title">Vice Admiral Deepak Kumar Goswami takes charge of warship production and acquisition</h3>
+          <p class="update-card__summary">Goswami became the Navy’s Controller of Warship Production and Acquisition on 30 November. A naval engineer commissioned in 1988, he previously led the Naval Dockyard in Mumbai.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2344962&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Vice Admiral Deepak Kumar Goswami takes charge of warship production and acquisition">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="army-2127810692455825779" aria-labelledby="army-2127810692455825779-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Infrastructure</span><time datetime="2026-12-01T22:32+05:30">1 Dec 2026, 22:32 IST</time></div>
+          <h3 id="army-2127810692455825779-title">Indian Army opens Shaurya Bhawan, its new headquarters in Delhi</h3>
+          <p class="update-card__summary">Army Chief General Dhiraj Seth dedicated Shaurya Bhawan on 1 December. It brings several Army directorates together in one building. The design draws on the Army crest and incorporates renewable energy and rainwater harvesting.</p>
+          <p class="update-card__publisher">Indian Army</p>
+          <a class="card-link" href="https://x.com/adgpi/status/2127810692455825779" target="_blank" rel="noopener noreferrer" aria-label="Read the Army announcement on X about Indian Army opens Shaurya Bhawan, its new headquarters in Delhi">Read the Army announcement on X</a>
+        </article>
+        <article class="update-card" id="pib-2343383" aria-labelledby="pib-2343383-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Education</span><time datetime="2026-11-29T11:24+05:30">29 Nov 2026, 11:24 IST</time></div>
+          <h3 id="pib-2343383-title">369 cadets complete the National Defence Academy’s 151st course</h3>
+          <p class="update-card__summary">The graduating class joined a parade of 1,250 cadets at Khadakwasla on 29 November. Battalion Cadet Captain Ankit Kumar Singh received the President’s Gold Medal for finishing first in the course.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2343383&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about 369 cadets complete the National Defence Academy’s 151st course">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2342924" aria-labelledby="pib-2342924-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Education</span><time datetime="2026-11-27T22:50+05:30">27 Nov 2026, 22:50 IST</time></div>
+          <h3 id="pib-2342924-title">Bengaluru conference examines the health of pilots and astronauts</h3>
+          <p class="update-card__summary">The Indian Society of Aerospace Medicine met on 26 and 27 November to discuss medical care in military and civilian aviation and human spaceflight. The programme included a new lecture series named for Indian astronaut Rakesh Sharma.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2342924&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Bengaluru conference examines the health of pilots and astronauts">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2342700" aria-labelledby="pib-2342700-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Shipbuilding</span><time datetime="2026-11-27T18:04+05:30">27 Nov 2026, 18:04 IST</time></div>
+          <h3 id="pib-2342700-title">Vindhyagiri delivery completes the Navy’s seven-ship Project 17A</h3>
+          <p class="update-card__summary">Garden Reach Shipbuilders and Engineers handed Vindhyagiri to the Indian Navy in Kolkata. It is the seventh Nilgiri-class frigate and shares its name with an earlier Navy ship that served from 1981 to 2012.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2342700&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Vindhyagiri delivery completes the Navy’s seven-ship Project 17A">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2342210" aria-labelledby="pib-2342210-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Diplomacy</span><time datetime="2026-11-26T20:00+05:30">26 Nov 2026, 20:00 IST</time></div>
+          <h3 id="pib-2342210-title">India and the UAE agree to speed up joint defence equipment projects</h3>
+          <p class="update-card__summary">At talks in Abu Dhabi, the two countries agreed to accelerate work on equipment they will develop and produce together. Their defence cooperation committee also discussed maritime safety, and companies from both countries met alongside the talks.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2342210&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about India and the UAE agree to speed up joint defence equipment projects">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2341878" aria-labelledby="pib-2341878-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Education</span><time datetime="2026-11-26T14:56+05:30">26 Nov 2026, 14:56 IST</time></div>
+          <h3 id="pib-2341878-title">National Defence College marks the close of its 66th course</h3>
+          <p class="update-card__summary">At the convocation in New Delhi, Defence Minister Rajnath Singh asked the college to bring its officers’ research into national security policymaking. He proposed that each course study a small number of current challenges in depth.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2341878&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about National Defence College marks the close of its 66th course">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2341213" aria-labelledby="pib-2341213-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Public events</span><time datetime="2026-11-25T15:59+05:30">25 Nov 2026, 15:59 IST</time></div>
+          <h3 id="pib-2341213-title">Aero India adds exhibition space for its 2027 Bengaluru show</h3>
+          <p class="update-card__summary">Exhibitors requested about 12,000 square metres more space than originally available. Organisers are building two additional hangars for the show, scheduled for 8–12 February 2027 at Yelahanka.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2341213&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Aero India adds exhibition space for its 2027 Bengaluru show">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2341201" aria-labelledby="pib-2341201-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Welfare</span><time datetime="2026-11-25T15:51+05:30">25 Nov 2026, 15:51 IST</time></div>
+          <h3 id="pib-2341201-title">Armed Forces doctors perform 412 free eye surgeries in Meerut</h3>
+          <p class="update-card__summary">Patients at the Operation Drishti eye camp included 197 civilians from disadvantaged communities. The five-day camp at Military Hospital Meerut followed two months of screening in five nearby districts.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2341201&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Armed Forces doctors perform 412 free eye surgeries in Meerut">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2339135" aria-labelledby="pib-2339135-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Veterans</span><time datetime="2026-11-20T17:12+05:30">20 Nov 2026, 17:12 IST</time></div>
+          <h3 id="pib-2339135-title">Job fair connects veterans with civilian employers</h3>
+          <p class="update-card__summary">The Directorate General Resettlement brought veterans and employers together at a job fair in Gurugram to support the transition to civilian careers.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2339135&amp;lang=1&amp;reg=48" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Job fair connects veterans with civilian employers">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2338304" aria-labelledby="pib-2338304-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Education</span><time datetime="2026-11-19T12:27+05:30">19 Nov 2026, 12:27 IST</time></div>
+          <h3 id="pib-2338304-title">Air Force and Central Sanskrit University partner on yoga education</h3>
+          <p class="update-card__summary">The agreement gives Agniveervayu personnel access to structured yoga courses and certification.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2338304&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Air Force and Central Sanskrit University partner on yoga education">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2337268" aria-labelledby="pib-2337268-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Education</span><time datetime="2026-11-17T10:53+05:30">17 Nov 2026, 10:53 IST</time></div>
+          <h3 id="pib-2337268-title">Indian training institute opens public administration programme for Fiji</h3>
+          <p class="update-card__summary">The Defence Headquarters Training Institute launched a programme for Fijian officers on public administration, ethics and leadership.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2337268&amp;lang=1&amp;reg=1" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Indian training institute opens public administration programme for Fiji">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2336804" aria-labelledby="pib-2336804-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Welfare</span><time datetime="2026-11-16T13:07+05:30">16 Nov 2026, 13:07 IST</time></div>
+          <h3 id="pib-2336804-title">Ministries agree to expand senior care in cantonment communities</h3>
+          <p class="update-card__summary">The defence and social justice ministries agreed to support day care, senior citizen homes and training for caregivers.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336804&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Ministries agree to expand senior care in cantonment communities">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2335578" aria-labelledby="pib-2335578-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Welfare</span><time datetime="2026-11-12T19:14+05:30">12 Nov 2026, 19:14 IST</time></div>
+          <h3 id="pib-2335578-title">Defence pensioners receive help submitting digital life certificates</h3>
+          <p class="update-card__summary">The Defence Accounts Department described outreach to help pensioners and their families complete annual life certification.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2335578&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Defence pensioners receive help submitting digital life certificates">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2335471" aria-labelledby="pib-2335471-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Heritage</span><time datetime="2026-11-12T17:07+05:30">12 Nov 2026, 17:07 IST</time></div>
+          <h3 id="pib-2335471-title">Gallantry Awards portal adds museum and memorial resources</h3>
+          <p class="update-card__summary">The redesigned portal adds public resources on award recipients, museums and memorials, alongside student materials for Veer Gatha.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2335471&amp;lang=1&amp;reg=48&amp;v=1" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Gallantry Awards portal adds museum and memorial resources">Read the PIB release</a>
+        </article>
+        <article class="update-card" id="pib-2334033" aria-labelledby="pib-2334033-title" data-record tabindex="-1">
+          <div class="update-card__meta"><span>Education</span><time datetime="2026-11-07T20:21+05:30">7 Nov 2026, 20:21 IST</time></div>
+          <h3 id="pib-2334033-title">Sainik Schools National Games conclude in Bijapur</h3>
+          <p class="update-card__summary">Students from across the Sainik Schools network took part in sports, debate and quiz competitions at the national gathering.</p>
+          <p class="update-card__publisher">Ministry of Defence · PIB Delhi</p>
+          <a class="card-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334033&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer" aria-label="Read the PIB release about Sainik Schools National Games conclude in Bijapur">Read the PIB release</a>
+        </article>
+        </div>
+        <p id="updates-empty" class="empty-state" hidden>This edition contains no selected releases.</p>
+        <script id="updates-data" type="application/json">{"version":1,"source":"pib-mod","reviewedOn":"2026-12-25","entries":[{"id":"pib-2355199","topic":"Maritime security","title":"DRDO’s autonomous underwater vehicle completes deep-dive trials","summary":"Over three days in the Arabian Sea, the High Endurance Autonomous Underwater Vehicle (HEAUV) navigated using an Indian-developed autopilot and mapped the seabed with sonar. DRDO plans further trials at greater depths.","publishedAt":"2026-12-25T12:22+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355199&lang=1&reg=3"},{"id":"pib-2354500","topic":"Education","title":"New Garud commandos earn their maroon berets","summary":"The Indian Air Force’s newest special forces operators completed training at the Garud Regimental Training Centre. Air Marshal George Thomas presented each graduate with a maroon beret, a Garud Proficiency Badge and Special Forces tabs.","publishedAt":"2026-12-24T13:42+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354500&lang=1&reg=3"},{"id":"pib-2354123","topic":"Appointments","title":"Vice Admiral Anil Jaggi takes charge as Chief of Staff, Western Naval Command","summary":"Jaggi took up the post on 21 December after serving as Commandant of the National Defence Academy. A navigation specialist, he previously commanded the missile vessel INS Veer and the frigate INS Sahyadri.","publishedAt":"2026-12-23T19:16+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354123&lang=1&reg=3"},{"id":"pib-2353925","topic":"Industry","title":"Indian Air Force reviews ways to extend aircraft service life","summary":"At a conference in Nagpur, Maintenance Command briefed Air Chief Marshal Ashutosh Dixit on efforts to improve aircraft reliability and reduce reliance on overseas manufacturers. Dixit called for faster repairs and more maintenance work using technology developed in India.","publishedAt":"2026-12-23T17:26+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2353925&lang=1&reg=3"},{"id":"pib-2353124","topic":"Maritime security","title":"Indian Navy to get two Shakti electronic warfare systems","summary":"The Ministry of Defence signed a contract worth about ₹440 crore with Bharat Electronics Limited. Developed in India, Shakti helps warships identify radar signals and defend against anti-ship missiles.","publishedAt":"2026-12-22T17:01+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2353124&lang=1&reg=3"},{"id":"pib-2353100","topic":"Education","title":"Indian Air Force inducts the HTT-40 ‘Ankur’ basic trainer","summary":"The aircraft entered service at the Flight Instructors’ School in Tambaram, where the Air Force also opened a simulator. Hindustan Aeronautics designed Ankur for the first stage of pilot training, before trainees move on to jets.","publishedAt":"2026-12-22T16:37+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2353100&lang=1&reg=3"},{"id":"pib-2351841","topic":"Shipbuilding","title":"Indian Navy commissions INS Amini and diving support craft DSC A22","summary":"Both Indian-built vessels entered service in Visakhapatnam on 18 December. INS Amini specialises in anti-submarine warfare in shallow waters. DSC A22 supports divers who inspect ships, make underwater repairs and carry out salvage work.","publishedAt":"2026-12-19T14:37+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351841&lang=1&reg=3"},{"id":"pib-2351793","topic":"Maritime security","title":"Indian Navy helps Mauritius seize drugs worth over ₹500 crore","summary":"The crew of INS Ikshak and the Mauritius National Coast Guard recovered about 360 kg of crystal methamphetamine at sea. India’s Ministry of Defence put the value of the seizure at more than ₹500 crore.","publishedAt":"2026-12-19T12:31+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351793&lang=1&reg=3"},{"id":"pib-2351320","topic":"Diplomacy","title":"India and the US sign submarine rescue agreement","summary":"If a submarine from either country is in distress, the Indian Navy and the US Navy can now draw on each other’s rescue equipment and coordinate efforts to bring the crew to safety.","publishedAt":"2026-12-18T13:31+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351320&lang=1&reg=3"},{"id":"pib-2350543","topic":"Air mobility","title":"Indian Air Force airlifts Zorawar light tank to Leh","summary":"A C-17 Globemaster III carried the light tank to the Himalayas. The Defence Research and Development Organisation designed Zorawar to be lighter than conventional main battle tanks, making it easier to transport by air.","publishedAt":"2026-12-16T19:49+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2350543&lang=1&reg=3"},{"id":"pib-2350181","topic":"Heritage","title":"Vijay Diwas marks 55 years since India’s 1971 victory","summary":"President Droupadi Murmu led tributes to those who served in the 1971 war. Defence Minister Rajnath Singh and the three service chiefs laid wreaths at the National War Memorial in New Delhi.","publishedAt":"2026-12-16T11:38+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2350181&lang=1&reg=3"},{"id":"pib-2349045","topic":"Industry","title":"₹500 crore for new military drone research centre at IIT Kanpur","summary":"The Ministry of Defence approved the initial funding for the National Military Drone Technology Hub. Researchers, start-ups and the armed forces will work together on drones and ways to counter them.","publishedAt":"2026-12-13T14:43+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349045&lang=1&reg=3"},{"id":"pib-2348742","topic":"Education","title":"Indian Air Force commissions 252 new officers at Dundigal","summary":"The new officers include 53 women who completed training alongside their peers in the flying and ground duty branches at the Air Force Academy. Seven Navy officers and four Coast Guard officers also earned their wings.","publishedAt":"2026-12-12T13:39+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348742&lang=1&reg=3"},{"id":"pib-2348740","topic":"Industry","title":"India unveils SHER, its first fully Indian-made AK-203 rifle","summary":"In Amethi, Indo-Russian Rifles handed over SHER, an AK-203 made entirely from Indian components. Large-scale production of this version depends on the outcome of Indian Army trials.","publishedAt":"2026-12-12T13:35+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348740&lang=1&reg=3"},{"id":"pib-2346791","topic":"Welfare","title":"Armed Forces Flag Day puts veterans and their families in focus","summary":"On 7 December, Defence Minister Rajnath Singh appealed for contributions to the Armed Forces Flag Day Fund. The ministry reported that more than 69,000 people received about ₹171 crore in welfare assistance in 2025–26.","publishedAt":"2026-12-07T21:08+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346791&lang=1&reg=3"},{"id":"pib-2346720","topic":"Appointments","title":"Khushboo Gupta becomes the first woman to lead an IAF operational flying unit","summary":"Wing Commander Khushboo Gupta took command of an Indian Air Force helicopter unit. A qualified flying instructor, she has logged more than 4,200 flying hours since joining the helicopter branch in 2007.","publishedAt":"2026-12-07T18:54+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346720&lang=1&reg=3"},{"id":"pib-2346691","topic":"Veterans","title":"New Delhi to host a veterans’ welfare meeting on 8 December","summary":"The Kendriya Sainik Board will bring companies, veterans and serving personnel together to discuss funding for former service members and their dependants. Defence Minister Rajnath Singh will recognise major corporate donors at the event.","publishedAt":"2026-12-07T18:06+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346691&lang=1&reg=3"},{"id":"pib-2346604","topic":"Industry","title":"India outlines 2029 production and export targets at Hyderabad’s first Raksha Expo","summary":"At the Invest Telangana Global Summit, Rajnath Singh set out India’s goals for annual defence production of US$32.35 billion and exports of US$5.38 billion by 2029. He invited Indian and overseas firms to develop and manufacture products together.","publishedAt":"2026-12-07T16:49+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346604&lang=1&reg=3"},{"id":"pib-2346403","topic":"Shipbuilding","title":"Navy schedules Mumbai ceremony for its second India-built diving support craft","summary":"The Indian Navy plans to commission the vessel on 8 December. Kolkata’s Titagarh Naval Systems is building five of these craft to support divers, underwater inspections and salvage work.","publishedAt":"2026-12-06T18:00+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346403&lang=1&reg=3"},{"id":"pib-2346015","topic":"Infrastructure","title":"Project Himank marks its 42nd Raising Day in Leh","summary":"The Border Roads Organisation honoured fallen colleagues at a ceremony on 4 December. Since 1985, Project Himank has maintained roads that help people in remote parts of Ladakh reach schools, healthcare facilities and markets.","publishedAt":"2026-12-05T17:31+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346015&lang=1&reg=3"},{"id":"pib-2345940","topic":"Industry","title":"Air Force meets more than 60 industry partners in Lucknow","summary":"Startups and smaller companies joined the Indian Air Force’s eighth industry outreach event. Ahead of the meeting, specialists briefed participants on aerospace design programmes, certification and quality checks.","publishedAt":"2026-12-05T12:07+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345940&lang=1&reg=3"},{"id":"pib-2345802","topic":"Diplomacy","title":"Diplomats from 93 countries attend Aero India 2027 briefing","summary":"Around 120 diplomatic representatives met in New Delhi on 4 December. Rajnath Singh invited government and industry leaders to the 16th Aero India, scheduled for 8–12 February 2027 in Yelahanka, Bengaluru.","publishedAt":"2026-12-04T19:12+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345802&lang=1&reg=3"},{"id":"pib-2345844","topic":"Public events","title":"Nausena Bhawan hosts its first Navy Day ceremony in New Delhi","summary":"Admiral Krishna Swaminathan presented the Nao Sena Medal for gallantry to three recipients on 4 December. He also awarded ten unit citations, recognising four shore establishments and six operational units.","publishedAt":"2026-12-04T16:35+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345844&lang=1&reg=3"},{"id":"pib-2345584","topic":"Public events","title":"Kochi celebrates Navy Day at Ernakulam Wharf","summary":"On 3 December, spectators watched naval flypasts and a search-and-rescue demonstration. Young Sea Cadets danced the Sailors’ Hornpipe, and the celebrations closed with illuminated ships and a drone show.","publishedAt":"2026-12-04T08:20+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345584&lang=1&reg=3"},{"id":"pib-2345331","topic":"Diplomacy","title":"India and Tanzania hold defence talks in Jaipur","summary":"Delegates reviewed military training and maritime security during three days of talks. They also discussed closer cooperation in military medicine, and the Tanzanian delegation visited a military hospital in Jaipur.","publishedAt":"2026-12-03T19:33+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345331&lang=1&reg=3"},{"id":"pib-2345135","topic":"Public events","title":"Defence ministry announces diplomatic briefing for Aero India 2027","summary":"The ministry scheduled a 4 December roundtable in New Delhi to brief representatives from about 95 countries on plans for the air show. Bengaluru will host the exhibition from 8 to 12 February 2027.","publishedAt":"2026-12-03T15:11+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345135&lang=1&reg=3"},{"id":"pib-2344846","topic":"Appointments","title":"Dr Jagannath Nayak takes charge as DRDO chairman","summary":"Nayak took office at the Defence Research and Development Organisation on 2 December. He has more than 35 years of research experience and has served as a visiting professor at IISc Bengaluru and IIT Madras.","publishedAt":"2026-12-02T17:45+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2344846&lang=1&reg=3"},{"id":"pib-2344962","topic":"Shipbuilding","title":"Vice Admiral Deepak Kumar Goswami takes charge of warship production and acquisition","summary":"Goswami became the Navy’s Controller of Warship Production and Acquisition on 30 November. A naval engineer commissioned in 1988, he previously led the Naval Dockyard in Mumbai.","publishedAt":"2026-12-02T16:30+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2344962&lang=1&reg=3"},{"id":"army-2127810692455825779","source":"indian-army","topic":"Infrastructure","title":"Indian Army opens Shaurya Bhawan, its new headquarters in Delhi","summary":"Army Chief General Dhiraj Seth dedicated Shaurya Bhawan on 1 December. It brings several Army directorates together in one building. The design draws on the Army crest and incorporates renewable energy and rainwater harvesting.","publishedAt":"2026-12-01T22:32+05:30","url":"https://x.com/adgpi/status/2127810692455825779"},{"id":"pib-2343383","topic":"Education","title":"369 cadets complete the National Defence Academy’s 151st course","summary":"The graduating class joined a parade of 1,250 cadets at Khadakwasla on 29 November. Battalion Cadet Captain Ankit Kumar Singh received the President’s Gold Medal for finishing first in the course.","publishedAt":"2026-11-29T11:24+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2343383&lang=1&reg=3"},{"id":"pib-2342924","topic":"Education","title":"Bengaluru conference examines the health of pilots and astronauts","summary":"The Indian Society of Aerospace Medicine met on 26 and 27 November to discuss medical care in military and civilian aviation and human spaceflight. The programme included a new lecture series named for Indian astronaut Rakesh Sharma.","publishedAt":"2026-11-27T22:50+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2342924&lang=1&reg=3"},{"id":"pib-2342700","topic":"Shipbuilding","title":"Vindhyagiri delivery completes the Navy’s seven-ship Project 17A","summary":"Garden Reach Shipbuilders and Engineers handed Vindhyagiri to the Indian Navy in Kolkata. It is the seventh Nilgiri-class frigate and shares its name with an earlier Navy ship that served from 1981 to 2012.","publishedAt":"2026-11-27T18:04+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2342700&lang=1&reg=3"},{"id":"pib-2342210","topic":"Diplomacy","title":"India and the UAE agree to speed up joint defence equipment projects","summary":"At talks in Abu Dhabi, the two countries agreed to accelerate work on equipment they will develop and produce together. Their defence cooperation committee also discussed maritime safety, and companies from both countries met alongside the talks.","publishedAt":"2026-11-26T20:00+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2342210&lang=1&reg=3"},{"id":"pib-2341878","topic":"Education","title":"National Defence College marks the close of its 66th course","summary":"At the convocation in New Delhi, Defence Minister Rajnath Singh asked the college to bring its officers’ research into national security policymaking. He proposed that each course study a small number of current challenges in depth.","publishedAt":"2026-11-26T14:56+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2341878&lang=1&reg=3"},{"id":"pib-2341213","topic":"Public events","title":"Aero India adds exhibition space for its 2027 Bengaluru show","summary":"Exhibitors requested about 12,000 square metres more space than originally available. Organisers are building two additional hangars for the show, scheduled for 8–12 February 2027 at Yelahanka.","publishedAt":"2026-11-25T15:59+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2341213&lang=1&reg=3"},{"id":"pib-2341201","topic":"Welfare","title":"Armed Forces doctors perform 412 free eye surgeries in Meerut","summary":"Patients at the Operation Drishti eye camp included 197 civilians from disadvantaged communities. The five-day camp at Military Hospital Meerut followed two months of screening in five nearby districts.","publishedAt":"2026-11-25T15:51+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2341201&lang=1&reg=3"},{"id":"pib-2339135","topic":"Veterans","title":"Job fair connects veterans with civilian employers","summary":"The Directorate General Resettlement brought veterans and employers together at a job fair in Gurugram to support the transition to civilian careers.","publishedAt":"2026-11-20T17:12+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2339135&lang=1&reg=48"},{"id":"pib-2338304","topic":"Education","title":"Air Force and Central Sanskrit University partner on yoga education","summary":"The agreement gives Agniveervayu personnel access to structured yoga courses and certification.","publishedAt":"2026-11-19T12:27+05:30","url":"https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2338304&lang=1&reg=3"},{"id":"pib-2337268","topic":"Education","title":"Indian training institute opens public administration programme for Fiji","summary":"The Defence Headquarters Training Institute launched a programme for Fijian officers on public administration, ethics and leadership.","publishedAt":"2026-11-17T10:53+05:30","url":"https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2337268&lang=1&reg=1"},{"id":"pib-2336804","topic":"Welfare","title":"Ministries agree to expand senior care in cantonment communities","summary":"The defence and social justice ministries agreed to support day care, senior citizen homes and training for caregivers.","publishedAt":"2026-11-16T13:07+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336804&lang=1&reg=3"},{"id":"pib-2335578","topic":"Welfare","title":"Defence pensioners receive help submitting digital life certificates","summary":"The Defence Accounts Department described outreach to help pensioners and their families complete annual life certification.","publishedAt":"2026-11-12T19:14+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2335578&lang=1&reg=3"},{"id":"pib-2335471","topic":"Heritage","title":"Gallantry Awards portal adds museum and memorial resources","summary":"The redesigned portal adds public resources on award recipients, museums and memorials, alongside student materials for Veer Gatha.","publishedAt":"2026-11-12T17:07+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2335471&lang=1&reg=48&v=1"},{"id":"pib-2334033","topic":"Education","title":"Sainik Schools National Games conclude in Bijapur","summary":"Students from across the Sainik Schools network took part in sports, debate and quiz competitions at the national gathering.","publishedAt":"2026-11-07T20:21+05:30","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334033&lang=1&reg=3"}]}</script>
+    <!-- END content -->
+            <div id="updates-no-matches" class="empty-state" hidden>
+              <h3>No matching releases</h3>
+              <p>Clear the filters, broaden your search or choose a wider date range.</p>
+            </div>
+            <nav id="updates-pagination" class="updates-pagination" aria-label="Release pages" hidden>
+              <button id="updates-prev" class="updates-check" type="button" aria-controls="updates-list">Previous</button>
+              <span id="updates-page" class="result-count"></span>
+              <button id="updates-next" class="updates-check" type="button" aria-controls="updates-list">Next</button>
+            </nav>
+          </section>
+          <aside class="updates-dashboard__analysis" aria-labelledby="updates-chart-heading">
+            <h2 id="updates-chart-heading">Releases by topic</h2>
+            <p class="updates-dashboard__scope">Counts cover this edition. Bars use the same scale as you filter.</p>
+            <!-- GENERATED topics -->
+    <ul id="updates-chart" class="dashboard-chart" aria-hidden="true">
+        <li><span class="dashboard-chart__label"><span>Education</span><span>9</span></span><meter class="dashboard-chart__meter" max="9" value="9"></meter></li>
+        <li><span class="dashboard-chart__label"><span>Industry</span><span>5</span></span><meter class="dashboard-chart__meter" max="9" value="5"></meter></li>
+        <li><span class="dashboard-chart__label"><span>Diplomacy</span><span>4</span></span><meter class="dashboard-chart__meter" max="9" value="4"></meter></li>
+        <li><span class="dashboard-chart__label"><span>Public events</span><span>4</span></span><meter class="dashboard-chart__meter" max="9" value="4"></meter></li>
+        <li><span class="dashboard-chart__label"><span>Shipbuilding</span><span>4</span></span><meter class="dashboard-chart__meter" max="9" value="4"></meter></li>
+        <li><span class="dashboard-chart__label"><span>Welfare</span><span>4</span></span><meter class="dashboard-chart__meter" max="9" value="4"></meter></li>
+        <li><span class="dashboard-chart__label"><span>Appointments</span><span>3</span></span><meter class="dashboard-chart__meter" max="9" value="3"></meter></li>
+        <li><span class="dashboard-chart__label"><span>Maritime security</span><span>3</span></span><meter class="dashboard-chart__meter" max="9" value="3"></meter></li>
+        <li><span class="dashboard-chart__label"><span>Heritage</span><span>2</span></span><meter class="dashboard-chart__meter" max="9" value="2"></meter></li>
+        <li><span class="dashboard-chart__label"><span>Infrastructure</span><span>2</span></span><meter class="dashboard-chart__meter" max="9" value="2"></meter></li>
+        <li><span class="dashboard-chart__label"><span>Veterans</span><span>2</span></span><meter class="dashboard-chart__meter" max="9" value="2"></meter></li>
+        <li><span class="dashboard-chart__label"><span>Air mobility</span><span>1</span></span><meter class="dashboard-chart__meter" max="9" value="1"></meter></li>
+        </ul>
+        <details id="updates-chart-details" class="dashboard-counts">
+          <summary>View counts table</summary>
+          <table><caption>Selected releases by topic</caption>
+            <thead><tr><th scope="col">Topic</th><th scope="col">Releases</th></tr></thead>
+            <tbody id="updates-count-rows"><tr><th scope="row">Education</th><td>9</td></tr><tr><th scope="row">Industry</th><td>5</td></tr><tr><th scope="row">Diplomacy</th><td>4</td></tr><tr><th scope="row">Public events</th><td>4</td></tr><tr><th scope="row">Shipbuilding</th><td>4</td></tr><tr><th scope="row">Welfare</th><td>4</td></tr><tr><th scope="row">Appointments</th><td>3</td></tr><tr><th scope="row">Maritime security</th><td>3</td></tr><tr><th scope="row">Heritage</th><td>2</td></tr><tr><th scope="row">Infrastructure</th><td>2</td></tr><tr><th scope="row">Veterans</th><td>2</td></tr><tr><th scope="row">Air mobility</th><td>1</td></tr></tbody>
+          </table>
+        </details>
+        <p id="updates-chart-empty" class="dashboard-chart-empty" hidden>No releases to chart.</p>
+    <!-- END topics -->
+          </aside>
+        </div>
+        <p class="updates-source-note">The edition check looks for a newer Defence Command digest. The review date records when Defence Command checked the original releases. <a href="https://www.pib.gov.in/AllRelease.aspx?MenuId=3&amp;lang=1&amp;reg=3">Browse the PIB release listing <span aria-hidden="true">↗</span></a>.</p>
+      </section>
+    </main>
+    <!-- GENERATED footer -->
+    <footer class="site-footer">
+      <div class="layout-container">
+        <div class="footer-grid">
+          <div><a aria-label='Defence Command home' class='brand' href='/'><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Defence Command</span></a><p class="footer-lede">An independent educational reference for India’s armed forces.</p></div>
+          <div><p class="footer-title">Explore</p><div class="footer-links"><a href='/updates'>Public updates</a><a href='/forces'>Armed forces</a><a href='/ranks'>Rank explorer</a><a href='/equipment'>Equipment</a><a href='/history'>History</a></div></div>
+          <div><p class="footer-title">Project and sources</p><div class="footer-links"><a href='/careers'>Career pathways</a><a href='/about'>Project &amp; sources</a><a href="https://www.mod.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Defence <span aria-hidden="true">↗</span></a></div></div>
+        </div>
+        <div class="footer-bottom"><span>© Defence Command</span><span>Independent educational project · Unaffiliated with government or the armed forces</span></div>
+      </div>
+    </footer>
+    <dialog class="modal" aria-labelledby="modal-title">
+      <div class="modal__head">
+        <div><p class="modal__eyebrow"></p><h2 id="modal-title"></h2></div>
+        <button class="modal__close" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <div class="modal__body"></div>
+    </dialog>
+    <div id="toast-root" role="status" aria-atomic="true"></div>
+    <!-- END footer -->
+  </body>
+</html>

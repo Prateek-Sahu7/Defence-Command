@@ -1,35 +1,62 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="A learning-oriented explorer for officer rank hierarchies in the Indian Armed Forces." />
-    <title>Rank Explorer — Defence Command</title><link rel="stylesheet" href="css/styles.css" />
+  <head prefix="og: https://ogp.me/ns#">
+    <meta charset="UTF-8" />
+    <title>Officer ranks — Defence Command</title>
+    <meta name="description" content="Compare officer rank names and illustrated insignia across the Indian Army, Navy and Air Force." />
+    <link rel="canonical" href="https://defence-command.netlify.app/ranks" />
+    <link rel="icon" href="assets/images/defence-command-icon.png" type="image/png" sizes="32x32" />
+    <meta property="og:title" content="Officer ranks — Defence Command" />
+    <meta property="og:description" content="Compare officer rank names and illustrated insignia across the Indian Army, Navy and Air Force." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://defence-command.netlify.app/ranks" />
+    <meta property="og:site_name" content="Defence Command" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content="https://defence-command.netlify.app/assets/images/defence-command-hero.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta property="og:image:alt" content="Illustration of a uniformed figure overlooking the sea at sunset, with a ship and an aircraft in the distance." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Officer ranks — Defence Command" />
+    <meta name="twitter:description" content="Compare officer rank names and illustrated insignia across the Indian Army, Navy and Air Force." />
+    <meta name="twitter:image" content="https://defence-command.netlify.app/assets/images/defence-command-hero.jpg" />
+    <meta name="twitter:image:alt" content="Illustration of a uniformed figure overlooking the sea at sunset, with a ship and an aircraft in the distance." />
+    <!-- END metadata -->
+    <link rel="stylesheet" href="css/styles.css" />
     <script src="js/data.js" defer></script><script src="js/shell.js" defer></script><script src="js/app.js" defer></script>
   </head>
   <body data-page="ranks">
     <a class="skip-link" href="#main-content">Skip to content</a><!-- GENERATED header -->
     <header class="site-header">
       <div class="site-header__inner layout-container">
-        <a class="brand" href="index.html" aria-label="Defence Command home"><span class="brand__mark" aria-hidden="true"></span><span>Defence Command</span></a>
+        <a aria-label='Defence Command home' class='brand' href='/'><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Defence Command</span></a>
         <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-          <a href="index.html">Home</a>
-          <a href="forces.html">Forces</a>
-          <a href="ranks.html" aria-current="page">Ranks</a>
-          <a href="equipment.html">Equipment</a>
-          <a href="history.html">History</a>
-          <a href="careers.html">Careers</a>
-          <a href="about.html">About</a>
+          <a href='/'>Home</a>
+          <a href='/updates'>Updates</a>
+          <a href='/forces'>Forces</a>
+          <a aria-current='page' href='/ranks'>Ranks</a>
+          <a href='/equipment'>Equipment</a>
+          <a href='/history'>History</a>
+          <a href='/careers'>Careers</a>
+          <a href='/about'>About</a>
         </nav>
         <div class="header-actions">
-          <button class="icon-button global-search" type="button" aria-label="Search Defence Command" aria-haspopup="dialog" hidden><span aria-hidden="true">⌕</span></button>
-          <button class="icon-button theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">◐</span></button>
+          <button class="icon-button global-search" type="button" aria-label="Search Defence Command" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" hidden><span class="search-icon" aria-hidden="true"></span><span class="search-label">Search</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+          <button class="icon-button theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☾</span></button>
           <button class="icon-button nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation" hidden><span aria-hidden="true">☰</span></button>
         </div>
       </div>
     </header>
     <!-- END header -->
     <main id="main-content" tabindex="-1">
-      <section class="page-hero page-hero--compact"><div class="layout-container page-hero__inner"><p class="eyebrow">Rank explorer</p><h1>See the structure.<br /><em>Understand the role.</em></h1><p>Select a service, then open a card for a concise learning note. The cards are arranged from senior to junior commissioned officer ranks.</p></div></section>
+      <section class="page-hero">
+        <div class="layout-container page-hero__inner">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href='/'>Home</a><span aria-hidden="true">/</span><span>Ranks</span></nav>
+          <h1>Officer ranks</h1>
+          <p>Compare officer rank names and their insignia across the Army, Navy and Air Force.</p>
+        </div>
+      </section>
       <section class="section layout-container"><!-- GENERATED content -->
     <div class="service-switch" data-service-switch role="group" aria-label="Choose a service">
         <a id="rank-tab-army" href="#rank-army" data-service="Army">Indian Army</a>
@@ -37,245 +64,337 @@
         <a id="rank-tab-air-force" href="#rank-air-force" data-service="Air Force">Indian Air Force</a>
       </div>
       <section class="service-panel" id="rank-army" aria-labelledby="rank-heading-army">
-        <div class="rank-heading"><h2 id="rank-heading-army">Indian Army</h2><p>Selected commissioned officer ranks, from senior to junior</p></div>
-        <div class="rank-grid">
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">01</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>General</h3><p>Senior officer rank</p>
+        <div class="rank-heading">
+          <div><h2 id="rank-heading-army">Indian Army</h2><p>Army shoulder badges · Senior to junior</p><p class="rank-review">Sources reviewed <time datetime="2026-11-21">21 Nov 2026</time></p></div>
+          <div class="rank-references"><a href="https://cbseacademic.nic.in/web_material/doc/CADET%26%20ANO%20HAND%20BOOK%202017/Trg%20Manuals/Specialised/Army/ANO-JD-SPECIAL.pdf#page=27" target="_blank" rel="noopener noreferrer">NCC Army badge chart <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <ol class="rank-grid" role="list">
+          <li class="rank-card rank-card--army" id="rank-army-general" data-record tabindex="-1" aria-labelledby="rank-label-army-general">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--army"><span class="rank-badge__row"><span class="rank-device rank-device--emblem"><img src="assets/images/rank-state-emblem.webp" width="70" height="112" alt="" /></span></span><span class="rank-badge__row"><span class="rank-device rank-device--star"></span></span><span class="rank-badge__row"><span class="rank-device rank-device--crossed"><span class="rank-device__sword"></span><span class="rank-device__baton"></span></span></span></div></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-army-general">General</h3>
+              <p class="rank-card__pattern">State Emblem above one star and a crossed sword and baton.</p>
+            </div>
             <details class="record-details" data-title="General" data-eyebrow="Indian Army · Senior officer rank">
             <summary aria-label="Open note for General">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Army</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Shoulder insignia</dt><dd>State Emblem above one star and a crossed sword and baton.</dd></dl><div class="rank-references"><a href="https://cbseacademic.nic.in/web_material/doc/CADET%26%20ANO%20HAND%20BOOK%202017/Trg%20Manuals/Specialised/Army/ANO-JD-SPECIAL.pdf#page=27" target="_blank" rel="noopener noreferrer">NCC Army badge chart <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">02</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Lieutenant General</h3><p>Senior officer rank</p>
+          </li>
+          <li class="rank-card rank-card--army" id="rank-army-lieutenant-general" data-record tabindex="-1" aria-labelledby="rank-label-army-lieutenant-general">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--army"><span class="rank-badge__row"><span class="rank-device rank-device--emblem"><img src="assets/images/rank-state-emblem.webp" width="70" height="112" alt="" /></span></span><span class="rank-badge__row"><span class="rank-device rank-device--crossed"><span class="rank-device__sword"></span><span class="rank-device__baton"></span></span></span></div></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-army-lieutenant-general">Lieutenant General</h3>
+              <p class="rank-card__pattern">State Emblem above a crossed sword and baton.</p>
+            </div>
             <details class="record-details" data-title="Lieutenant General" data-eyebrow="Indian Army · Senior officer rank">
             <summary aria-label="Open note for Lieutenant General">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Army</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Shoulder insignia</dt><dd>State Emblem above a crossed sword and baton.</dd></dl><div class="rank-references"><a href="https://cbseacademic.nic.in/web_material/doc/CADET%26%20ANO%20HAND%20BOOK%202017/Trg%20Manuals/Specialised/Army/ANO-JD-SPECIAL.pdf#page=27" target="_blank" rel="noopener noreferrer">NCC Army badge chart <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">03</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Major General</h3><p>Senior officer rank</p>
+          </li>
+          <li class="rank-card rank-card--army" id="rank-army-major-general" data-record tabindex="-1" aria-labelledby="rank-label-army-major-general">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--army"><span class="rank-badge__row"><span class="rank-device rank-device--star"></span></span><span class="rank-badge__row"><span class="rank-device rank-device--crossed"><span class="rank-device__sword"></span><span class="rank-device__baton"></span></span></span></div></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-army-major-general">Major General</h3>
+              <p class="rank-card__pattern">One star above a crossed sword and baton.</p>
+            </div>
             <details class="record-details" data-title="Major General" data-eyebrow="Indian Army · Senior officer rank">
             <summary aria-label="Open note for Major General">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Army</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Shoulder insignia</dt><dd>One star above a crossed sword and baton.</dd></dl><div class="rank-references"><a href="https://cbseacademic.nic.in/web_material/doc/CADET%26%20ANO%20HAND%20BOOK%202017/Trg%20Manuals/Specialised/Army/ANO-JD-SPECIAL.pdf#page=27" target="_blank" rel="noopener noreferrer">NCC Army badge chart <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">04</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Brigadier</h3><p>Senior officer rank</p>
+          </li>
+          <li class="rank-card rank-card--army" id="rank-army-brigadier" data-record tabindex="-1" aria-labelledby="rank-label-army-brigadier">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--army"><span class="rank-badge__row"><span class="rank-device rank-device--emblem"><img src="assets/images/rank-state-emblem.webp" width="70" height="112" alt="" /></span></span><span class="rank-badge__row"><span class="rank-device rank-device--star"></span></span><span class="rank-badge__row"><span class="rank-device rank-device--star"></span><span class="rank-device rank-device--star"></span></span></div></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-army-brigadier">Brigadier</h3>
+              <p class="rank-card__pattern">State Emblem above three stars arranged in a triangle.</p>
+            </div>
             <details class="record-details" data-title="Brigadier" data-eyebrow="Indian Army · Senior officer rank">
             <summary aria-label="Open note for Brigadier">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Army</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Shoulder insignia</dt><dd>State Emblem above three stars arranged in a triangle.</dd></dl><div class="rank-references"><a href="https://cbseacademic.nic.in/web_material/doc/CADET%26%20ANO%20HAND%20BOOK%202017/Trg%20Manuals/Specialised/Army/ANO-JD-SPECIAL.pdf#page=27" target="_blank" rel="noopener noreferrer">NCC Army badge chart <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">05</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Colonel</h3><p>Officer rank</p>
+          </li>
+          <li class="rank-card rank-card--army" id="rank-army-colonel" data-record tabindex="-1" aria-labelledby="rank-label-army-colonel">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--army"><span class="rank-badge__row"><span class="rank-device rank-device--emblem"><img src="assets/images/rank-state-emblem.webp" width="70" height="112" alt="" /></span></span><span class="rank-badge__row"><span class="rank-device rank-device--star"></span></span><span class="rank-badge__row"><span class="rank-device rank-device--star"></span></span></div></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-army-colonel">Colonel</h3>
+              <p class="rank-card__pattern">State Emblem above two stacked stars.</p>
+            </div>
             <details class="record-details" data-title="Colonel" data-eyebrow="Indian Army · Officer rank">
             <summary aria-label="Open note for Colonel">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Army</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Shoulder insignia</dt><dd>State Emblem above two stacked stars.</dd></dl><div class="rank-references"><a href="https://cbseacademic.nic.in/web_material/doc/CADET%26%20ANO%20HAND%20BOOK%202017/Trg%20Manuals/Specialised/Army/ANO-JD-SPECIAL.pdf#page=27" target="_blank" rel="noopener noreferrer">NCC Army badge chart <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">06</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Lieutenant Colonel</h3><p>Officer rank</p>
+          </li>
+          <li class="rank-card rank-card--army" id="rank-army-lieutenant-colonel" data-record tabindex="-1" aria-labelledby="rank-label-army-lieutenant-colonel">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--army"><span class="rank-badge__row"><span class="rank-device rank-device--emblem"><img src="assets/images/rank-state-emblem.webp" width="70" height="112" alt="" /></span></span><span class="rank-badge__row"><span class="rank-device rank-device--star"></span></span></div></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-army-lieutenant-colonel">Lieutenant Colonel</h3>
+              <p class="rank-card__pattern">State Emblem above one star.</p>
+            </div>
             <details class="record-details" data-title="Lieutenant Colonel" data-eyebrow="Indian Army · Officer rank">
             <summary aria-label="Open note for Lieutenant Colonel">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Army</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Shoulder insignia</dt><dd>State Emblem above one star.</dd></dl><div class="rank-references"><a href="https://cbseacademic.nic.in/web_material/doc/CADET%26%20ANO%20HAND%20BOOK%202017/Trg%20Manuals/Specialised/Army/ANO-JD-SPECIAL.pdf#page=27" target="_blank" rel="noopener noreferrer">NCC Army badge chart <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">07</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Major</h3><p>Officer rank</p>
+          </li>
+          <li class="rank-card rank-card--army" id="rank-army-major" data-record tabindex="-1" aria-labelledby="rank-label-army-major">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--army"><span class="rank-badge__row"><span class="rank-device rank-device--emblem"><img src="assets/images/rank-state-emblem.webp" width="70" height="112" alt="" /></span></span></div></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-army-major">Major</h3>
+              <p class="rank-card__pattern">State Emblem.</p>
+            </div>
             <details class="record-details" data-title="Major" data-eyebrow="Indian Army · Officer rank">
             <summary aria-label="Open note for Major">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Army</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Shoulder insignia</dt><dd>State Emblem.</dd></dl><div class="rank-references"><a href="https://cbseacademic.nic.in/web_material/doc/CADET%26%20ANO%20HAND%20BOOK%202017/Trg%20Manuals/Specialised/Army/ANO-JD-SPECIAL.pdf#page=27" target="_blank" rel="noopener noreferrer">NCC Army badge chart <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">08</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Captain</h3><p>Officer rank</p>
+          </li>
+          <li class="rank-card rank-card--army" id="rank-army-captain" data-record tabindex="-1" aria-labelledby="rank-label-army-captain">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--army"><span class="rank-badge__row"><span class="rank-device rank-device--star"></span></span><span class="rank-badge__row"><span class="rank-device rank-device--star"></span></span><span class="rank-badge__row"><span class="rank-device rank-device--star"></span></span></div></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-army-captain">Captain</h3>
+              <p class="rank-card__pattern">Three stacked stars.</p>
+            </div>
             <details class="record-details" data-title="Captain" data-eyebrow="Indian Army · Officer rank">
             <summary aria-label="Open note for Captain">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Army</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Shoulder insignia</dt><dd>Three stacked stars.</dd></dl><div class="rank-references"><a href="https://cbseacademic.nic.in/web_material/doc/CADET%26%20ANO%20HAND%20BOOK%202017/Trg%20Manuals/Specialised/Army/ANO-JD-SPECIAL.pdf#page=27" target="_blank" rel="noopener noreferrer">NCC Army badge chart <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">09</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Lieutenant</h3><p>Officer rank</p>
+          </li>
+          <li class="rank-card rank-card--army" id="rank-army-lieutenant" data-record tabindex="-1" aria-labelledby="rank-label-army-lieutenant">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--army"><span class="rank-badge__row"><span class="rank-device rank-device--star"></span></span><span class="rank-badge__row"><span class="rank-device rank-device--star"></span></span></div></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-army-lieutenant">Lieutenant</h3>
+              <p class="rank-card__pattern">Two stacked stars.</p>
+            </div>
             <details class="record-details" data-title="Lieutenant" data-eyebrow="Indian Army · Officer rank">
             <summary aria-label="Open note for Lieutenant">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Army</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Shoulder insignia</dt><dd>Two stacked stars.</dd></dl><div class="rank-references"><a href="https://cbseacademic.nic.in/web_material/doc/CADET%26%20ANO%20HAND%20BOOK%202017/Trg%20Manuals/Specialised/Army/ANO-JD-SPECIAL.pdf#page=27" target="_blank" rel="noopener noreferrer">NCC Army badge chart <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-        </div>
+          </li>
+        </ol>
       </section>
       <section class="service-panel" id="rank-navy" aria-labelledby="rank-heading-navy">
-        <div class="rank-heading"><h2 id="rank-heading-navy">Indian Navy</h2><p>Selected commissioned officer ranks, from senior to junior</p></div>
-        <div class="rank-grid">
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">01</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Admiral</h3><p>Senior officer rank</p>
+        <div class="rank-heading">
+          <div><h2 id="rank-heading-navy">Indian Navy</h2><p>Navy sleeve bands and admiral shoulder badges · Senior to junior</p><p class="rank-review">Sources reviewed <time datetime="2026-11-21">21 Nov 2026</time></p></div>
+          <div class="rank-references"><a href="https://www.cbse.gov.in/cbsenew/ebooks/ANO-JDJW-FINAL.pdf#page=14" target="_blank" rel="noopener noreferrer">NCC Navy sleeve chart <span aria-hidden="true">↗</span></a><a href="https://x.com/indiannavy/status/1740601194475872727" target="_blank" rel="noopener noreferrer">Indian Navy admiral badge design <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <ol class="rank-grid" role="list">
+          <li class="rank-card rank-card--navy" id="rank-navy-admiral" data-record tabindex="-1" aria-labelledby="rank-label-navy-admiral">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--navy"><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--broad"></span></div><figcaption>Sleeve</figcaption></figure><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--admiral"><span class="rank-badge__row"><span class="rank-device rank-device--emblem"><img src="assets/images/rank-state-emblem.webp" width="70" height="112" alt="" /></span></span><span class="rank-badge__row"><span class="rank-device rank-device--crossed"><span class="rank-device__sword"></span><span class="rank-device__telescope"></span></span></span><span class="rank-badge__row"><span class="rank-device rank-device--star"></span></span><span class="rank-badge__row"><span class="rank-device rank-device--star"></span><span class="rank-device rank-device--star"></span></span><span class="rank-badge__row"><span class="rank-device rank-device--star"></span></span></div><figcaption>Shoulder</figcaption></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-navy-admiral">Admiral</h3>
+              <p class="rank-card__pattern">Sleeve: Three standard gold bands above one broad band.</p><p class="rank-card__pattern">Shoulder: State Emblem, crossed sword and telescope, and four stars in a diamond.</p>
+            </div>
             <details class="record-details" data-title="Admiral" data-eyebrow="Indian Navy · Senior officer rank">
             <summary aria-label="Open note for Admiral">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Navy</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Sleeve insignia</dt><dd>Three standard gold bands above one broad band. The uppermost band has an executive curl.</dd><dt>Admiral shoulder insignia</dt><dd>State Emblem, crossed sword and telescope, and four stars in a diamond.</dd></dl><div class="rank-references"><a href="https://www.cbse.gov.in/cbsenew/ebooks/ANO-JDJW-FINAL.pdf#page=14" target="_blank" rel="noopener noreferrer">NCC Navy sleeve chart <span aria-hidden="true">↗</span></a><a href="https://x.com/indiannavy/status/1740601194475872727" target="_blank" rel="noopener noreferrer">Indian Navy admiral badge design <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">02</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Vice Admiral</h3><p>Senior officer rank</p>
+          </li>
+          <li class="rank-card rank-card--navy" id="rank-navy-vice-admiral" data-record tabindex="-1" aria-labelledby="rank-label-navy-vice-admiral">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--navy"><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--broad"></span></div><figcaption>Sleeve</figcaption></figure><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--admiral"><span class="rank-badge__row"><span class="rank-device rank-device--emblem"><img src="assets/images/rank-state-emblem.webp" width="70" height="112" alt="" /></span></span><span class="rank-badge__row"><span class="rank-device rank-device--crossed"><span class="rank-device__sword"></span><span class="rank-device__telescope"></span></span></span><span class="rank-badge__row"><span class="rank-device rank-device--star"></span></span><span class="rank-badge__row"><span class="rank-device rank-device--star"></span><span class="rank-device rank-device--star"></span></span></div><figcaption>Shoulder</figcaption></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-navy-vice-admiral">Vice Admiral</h3>
+              <p class="rank-card__pattern">Sleeve: Two standard gold bands above one broad band.</p><p class="rank-card__pattern">Shoulder: State Emblem, crossed sword and telescope, and three stars with one above two.</p>
+            </div>
             <details class="record-details" data-title="Vice Admiral" data-eyebrow="Indian Navy · Senior officer rank">
             <summary aria-label="Open note for Vice Admiral">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Navy</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Sleeve insignia</dt><dd>Two standard gold bands above one broad band. The uppermost band has an executive curl.</dd><dt>Admiral shoulder insignia</dt><dd>State Emblem, crossed sword and telescope, and three stars with one above two.</dd></dl><div class="rank-references"><a href="https://www.cbse.gov.in/cbsenew/ebooks/ANO-JDJW-FINAL.pdf#page=14" target="_blank" rel="noopener noreferrer">NCC Navy sleeve chart <span aria-hidden="true">↗</span></a><a href="https://x.com/indiannavy/status/1740601194475872727" target="_blank" rel="noopener noreferrer">Indian Navy admiral badge design <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">03</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Rear Admiral</h3><p>Senior officer rank</p>
+          </li>
+          <li class="rank-card rank-card--navy" id="rank-navy-rear-admiral" data-record tabindex="-1" aria-labelledby="rank-label-navy-rear-admiral">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--navy"><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--broad"></span></div><figcaption>Sleeve</figcaption></figure><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--admiral"><span class="rank-badge__row"><span class="rank-device rank-device--emblem"><img src="assets/images/rank-state-emblem.webp" width="70" height="112" alt="" /></span></span><span class="rank-badge__row"><span class="rank-device rank-device--crossed"><span class="rank-device__sword"></span><span class="rank-device__telescope"></span></span></span><span class="rank-badge__row"><span class="rank-device rank-device--star"></span></span><span class="rank-badge__row"><span class="rank-device rank-device--star"></span></span></div><figcaption>Shoulder</figcaption></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-navy-rear-admiral">Rear Admiral</h3>
+              <p class="rank-card__pattern">Sleeve: One standard gold band above one broad band.</p><p class="rank-card__pattern">Shoulder: State Emblem, crossed sword and telescope, and two stacked stars.</p>
+            </div>
             <details class="record-details" data-title="Rear Admiral" data-eyebrow="Indian Navy · Senior officer rank">
             <summary aria-label="Open note for Rear Admiral">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Navy</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Sleeve insignia</dt><dd>One standard gold band above one broad band. The uppermost band has an executive curl.</dd><dt>Admiral shoulder insignia</dt><dd>State Emblem, crossed sword and telescope, and two stacked stars.</dd></dl><div class="rank-references"><a href="https://www.cbse.gov.in/cbsenew/ebooks/ANO-JDJW-FINAL.pdf#page=14" target="_blank" rel="noopener noreferrer">NCC Navy sleeve chart <span aria-hidden="true">↗</span></a><a href="https://x.com/indiannavy/status/1740601194475872727" target="_blank" rel="noopener noreferrer">Indian Navy admiral badge design <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">04</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Commodore</h3><p>Senior officer rank</p>
+          </li>
+          <li class="rank-card rank-card--navy" id="rank-navy-commodore" data-record tabindex="-1" aria-labelledby="rank-label-navy-commodore">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--navy"><span class="rank-band rank-band--broad"></span></div><figcaption>Sleeve</figcaption></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-navy-commodore">Commodore</h3>
+              <p class="rank-card__pattern">Sleeve: One broad gold band.</p>
+            </div>
             <details class="record-details" data-title="Commodore" data-eyebrow="Indian Navy · Senior officer rank">
             <summary aria-label="Open note for Commodore">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Navy</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Sleeve insignia</dt><dd>One broad gold band. The uppermost band has an executive curl.</dd></dl><div class="rank-references"><a href="https://www.cbse.gov.in/cbsenew/ebooks/ANO-JDJW-FINAL.pdf#page=14" target="_blank" rel="noopener noreferrer">NCC Navy sleeve chart <span aria-hidden="true">↗</span></a><a href="https://x.com/indiannavy/status/1740601194475872727" target="_blank" rel="noopener noreferrer">Indian Navy admiral badge design <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">05</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Captain</h3><p>Officer rank</p>
+          </li>
+          <li class="rank-card rank-card--navy" id="rank-navy-captain" data-record tabindex="-1" aria-labelledby="rank-label-navy-captain">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--navy"><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--standard"></span></div><figcaption>Sleeve</figcaption></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-navy-captain">Captain</h3>
+              <p class="rank-card__pattern">Sleeve: Four standard gold bands.</p>
+            </div>
             <details class="record-details" data-title="Captain" data-eyebrow="Indian Navy · Officer rank">
             <summary aria-label="Open note for Captain">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Navy</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Sleeve insignia</dt><dd>Four standard gold bands. The uppermost band has an executive curl.</dd></dl><div class="rank-references"><a href="https://www.cbse.gov.in/cbsenew/ebooks/ANO-JDJW-FINAL.pdf#page=14" target="_blank" rel="noopener noreferrer">NCC Navy sleeve chart <span aria-hidden="true">↗</span></a><a href="https://x.com/indiannavy/status/1740601194475872727" target="_blank" rel="noopener noreferrer">Indian Navy admiral badge design <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">06</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Commander</h3><p>Officer rank</p>
+          </li>
+          <li class="rank-card rank-card--navy" id="rank-navy-commander" data-record tabindex="-1" aria-labelledby="rank-label-navy-commander">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--navy"><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--standard"></span></div><figcaption>Sleeve</figcaption></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-navy-commander">Commander</h3>
+              <p class="rank-card__pattern">Sleeve: Three standard gold bands.</p>
+            </div>
             <details class="record-details" data-title="Commander" data-eyebrow="Indian Navy · Officer rank">
             <summary aria-label="Open note for Commander">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Navy</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Sleeve insignia</dt><dd>Three standard gold bands. The uppermost band has an executive curl.</dd></dl><div class="rank-references"><a href="https://www.cbse.gov.in/cbsenew/ebooks/ANO-JDJW-FINAL.pdf#page=14" target="_blank" rel="noopener noreferrer">NCC Navy sleeve chart <span aria-hidden="true">↗</span></a><a href="https://x.com/indiannavy/status/1740601194475872727" target="_blank" rel="noopener noreferrer">Indian Navy admiral badge design <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">07</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Lieutenant Commander</h3><p>Officer rank</p>
+          </li>
+          <li class="rank-card rank-card--navy" id="rank-navy-lieutenant-commander" data-record tabindex="-1" aria-labelledby="rank-label-navy-lieutenant-commander">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--navy"><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--narrow"></span><span class="rank-band rank-band--standard"></span></div><figcaption>Sleeve</figcaption></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-navy-lieutenant-commander">Lieutenant Commander</h3>
+              <p class="rank-card__pattern">Sleeve: A narrow gold band between two standard bands.</p>
+            </div>
             <details class="record-details" data-title="Lieutenant Commander" data-eyebrow="Indian Navy · Officer rank">
             <summary aria-label="Open note for Lieutenant Commander">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Navy</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Sleeve insignia</dt><dd>A narrow gold band between two standard bands. The uppermost band has an executive curl.</dd></dl><div class="rank-references"><a href="https://www.cbse.gov.in/cbsenew/ebooks/ANO-JDJW-FINAL.pdf#page=14" target="_blank" rel="noopener noreferrer">NCC Navy sleeve chart <span aria-hidden="true">↗</span></a><a href="https://x.com/indiannavy/status/1740601194475872727" target="_blank" rel="noopener noreferrer">Indian Navy admiral badge design <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">08</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Lieutenant</h3><p>Officer rank</p>
+          </li>
+          <li class="rank-card rank-card--navy" id="rank-navy-lieutenant" data-record tabindex="-1" aria-labelledby="rank-label-navy-lieutenant">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--navy"><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--standard"></span></div><figcaption>Sleeve</figcaption></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-navy-lieutenant">Lieutenant</h3>
+              <p class="rank-card__pattern">Sleeve: Two standard gold bands.</p>
+            </div>
             <details class="record-details" data-title="Lieutenant" data-eyebrow="Indian Navy · Officer rank">
             <summary aria-label="Open note for Lieutenant">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Navy</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Sleeve insignia</dt><dd>Two standard gold bands. The uppermost band has an executive curl.</dd></dl><div class="rank-references"><a href="https://www.cbse.gov.in/cbsenew/ebooks/ANO-JDJW-FINAL.pdf#page=14" target="_blank" rel="noopener noreferrer">NCC Navy sleeve chart <span aria-hidden="true">↗</span></a><a href="https://x.com/indiannavy/status/1740601194475872727" target="_blank" rel="noopener noreferrer">Indian Navy admiral badge design <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">09</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Sub Lieutenant</h3><p>Officer rank</p>
+          </li>
+          <li class="rank-card rank-card--navy" id="rank-navy-sub-lieutenant" data-record tabindex="-1" aria-labelledby="rank-label-navy-sub-lieutenant">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--navy"><span class="rank-band rank-band--standard"></span></div><figcaption>Sleeve</figcaption></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-navy-sub-lieutenant">Sub Lieutenant</h3>
+              <p class="rank-card__pattern">Sleeve: One standard gold band.</p>
+            </div>
             <details class="record-details" data-title="Sub Lieutenant" data-eyebrow="Indian Navy · Officer rank">
             <summary aria-label="Open note for Sub Lieutenant">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Navy</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Sleeve insignia</dt><dd>One standard gold band. The uppermost band has an executive curl.</dd></dl><div class="rank-references"><a href="https://www.cbse.gov.in/cbsenew/ebooks/ANO-JDJW-FINAL.pdf#page=14" target="_blank" rel="noopener noreferrer">NCC Navy sleeve chart <span aria-hidden="true">↗</span></a><a href="https://x.com/indiannavy/status/1740601194475872727" target="_blank" rel="noopener noreferrer">Indian Navy admiral badge design <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-        </div>
+          </li>
+        </ol>
       </section>
       <section class="service-panel" id="rank-air-force" aria-labelledby="rank-heading-air-force">
-        <div class="rank-heading"><h2 id="rank-heading-air-force">Indian Air Force</h2><p>Selected commissioned officer ranks, from senior to junior</p></div>
-        <div class="rank-grid">
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">01</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Air Chief Marshal</h3><p>Senior officer rank</p>
+        <div class="rank-heading">
+          <div><h2 id="rank-heading-air-force">Indian Air Force</h2><p>Air Force shoulder stripes · Senior to junior</p><p class="rank-review">Sources reviewed <time datetime="2026-11-21">21 Nov 2026</time></p></div>
+          <div class="rank-references"><a href="https://careerairforce.gov.in/sites/default/files/pdf/brochure.pdf#page=22" target="_blank" rel="noopener noreferrer">Indian Air Force rank chart <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <ol class="rank-grid" role="list">
+          <li class="rank-card rank-card--air-force" id="rank-air-force-air-chief-marshal" data-record tabindex="-1" aria-labelledby="rank-label-air-force-air-chief-marshal">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--air-force"><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--broad"></span></div></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-air-force-air-chief-marshal">Air Chief Marshal</h3>
+              <p class="rank-card__pattern">Three standard stripes above one broad stripe.</p>
+            </div>
             <details class="record-details" data-title="Air Chief Marshal" data-eyebrow="Indian Air Force · Senior officer rank">
             <summary aria-label="Open note for Air Chief Marshal">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Air Force</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Shoulder insignia</dt><dd>Three standard stripes above one broad stripe.</dd></dl><div class="rank-references"><a href="https://careerairforce.gov.in/sites/default/files/pdf/brochure.pdf#page=22" target="_blank" rel="noopener noreferrer">Indian Air Force rank chart <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">02</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Air Marshal</h3><p>Senior officer rank</p>
+          </li>
+          <li class="rank-card rank-card--air-force" id="rank-air-force-air-marshal" data-record tabindex="-1" aria-labelledby="rank-label-air-force-air-marshal">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--air-force"><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--broad"></span></div></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-air-force-air-marshal">Air Marshal</h3>
+              <p class="rank-card__pattern">Two standard stripes above one broad stripe.</p>
+            </div>
             <details class="record-details" data-title="Air Marshal" data-eyebrow="Indian Air Force · Senior officer rank">
             <summary aria-label="Open note for Air Marshal">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Air Force</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Shoulder insignia</dt><dd>Two standard stripes above one broad stripe.</dd></dl><div class="rank-references"><a href="https://careerairforce.gov.in/sites/default/files/pdf/brochure.pdf#page=22" target="_blank" rel="noopener noreferrer">Indian Air Force rank chart <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">03</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Air Vice Marshal</h3><p>Senior officer rank</p>
+          </li>
+          <li class="rank-card rank-card--air-force" id="rank-air-force-air-vice-marshal" data-record tabindex="-1" aria-labelledby="rank-label-air-force-air-vice-marshal">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--air-force"><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--broad"></span></div></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-air-force-air-vice-marshal">Air Vice Marshal</h3>
+              <p class="rank-card__pattern">One standard stripe above one broad stripe.</p>
+            </div>
             <details class="record-details" data-title="Air Vice Marshal" data-eyebrow="Indian Air Force · Senior officer rank">
             <summary aria-label="Open note for Air Vice Marshal">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Air Force</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Shoulder insignia</dt><dd>One standard stripe above one broad stripe.</dd></dl><div class="rank-references"><a href="https://careerairforce.gov.in/sites/default/files/pdf/brochure.pdf#page=22" target="_blank" rel="noopener noreferrer">Indian Air Force rank chart <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">04</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Air Commodore</h3><p>Senior officer rank</p>
+          </li>
+          <li class="rank-card rank-card--air-force" id="rank-air-force-air-commodore" data-record tabindex="-1" aria-labelledby="rank-label-air-force-air-commodore">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--air-force"><span class="rank-band rank-band--broad"></span></div></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-air-force-air-commodore">Air Commodore</h3>
+              <p class="rank-card__pattern">One broad stripe.</p>
+            </div>
             <details class="record-details" data-title="Air Commodore" data-eyebrow="Indian Air Force · Senior officer rank">
             <summary aria-label="Open note for Air Commodore">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Air Force</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Shoulder insignia</dt><dd>One broad stripe.</dd></dl><div class="rank-references"><a href="https://careerairforce.gov.in/sites/default/files/pdf/brochure.pdf#page=22" target="_blank" rel="noopener noreferrer">Indian Air Force rank chart <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">05</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Group Captain</h3><p>Officer rank</p>
+          </li>
+          <li class="rank-card rank-card--air-force" id="rank-air-force-group-captain" data-record tabindex="-1" aria-labelledby="rank-label-air-force-group-captain">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--air-force"><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--standard"></span></div></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-air-force-group-captain">Group Captain</h3>
+              <p class="rank-card__pattern">Four standard stripes.</p>
+            </div>
             <details class="record-details" data-title="Group Captain" data-eyebrow="Indian Air Force · Officer rank">
             <summary aria-label="Open note for Group Captain">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Air Force</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Shoulder insignia</dt><dd>Four standard stripes.</dd></dl><div class="rank-references"><a href="https://careerairforce.gov.in/sites/default/files/pdf/brochure.pdf#page=22" target="_blank" rel="noopener noreferrer">Indian Air Force rank chart <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">06</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Wing Commander</h3><p>Officer rank</p>
+          </li>
+          <li class="rank-card rank-card--air-force" id="rank-air-force-wing-commander" data-record tabindex="-1" aria-labelledby="rank-label-air-force-wing-commander">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--air-force"><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--standard"></span></div></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-air-force-wing-commander">Wing Commander</h3>
+              <p class="rank-card__pattern">Three standard stripes.</p>
+            </div>
             <details class="record-details" data-title="Wing Commander" data-eyebrow="Indian Air Force · Officer rank">
             <summary aria-label="Open note for Wing Commander">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Air Force</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Shoulder insignia</dt><dd>Three standard stripes.</dd></dl><div class="rank-references"><a href="https://careerairforce.gov.in/sites/default/files/pdf/brochure.pdf#page=22" target="_blank" rel="noopener noreferrer">Indian Air Force rank chart <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">07</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Squadron Leader</h3><p>Officer rank</p>
+          </li>
+          <li class="rank-card rank-card--air-force" id="rank-air-force-squadron-leader" data-record tabindex="-1" aria-labelledby="rank-label-air-force-squadron-leader">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--air-force"><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--narrow"></span><span class="rank-band rank-band--standard"></span></div></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-air-force-squadron-leader">Squadron Leader</h3>
+              <p class="rank-card__pattern">A narrow stripe between two standard stripes.</p>
+            </div>
             <details class="record-details" data-title="Squadron Leader" data-eyebrow="Indian Air Force · Officer rank">
             <summary aria-label="Open note for Squadron Leader">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Air Force</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Shoulder insignia</dt><dd>A narrow stripe between two standard stripes.</dd></dl><div class="rank-references"><a href="https://careerairforce.gov.in/sites/default/files/pdf/brochure.pdf#page=22" target="_blank" rel="noopener noreferrer">Indian Air Force rank chart <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">08</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Flight Lieutenant</h3><p>Officer rank</p>
+          </li>
+          <li class="rank-card rank-card--air-force" id="rank-air-force-flight-lieutenant" data-record tabindex="-1" aria-labelledby="rank-label-air-force-flight-lieutenant">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--air-force"><span class="rank-band rank-band--standard"></span><span class="rank-band rank-band--standard"></span></div></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-air-force-flight-lieutenant">Flight Lieutenant</h3>
+              <p class="rank-card__pattern">Two standard stripes.</p>
+            </div>
             <details class="record-details" data-title="Flight Lieutenant" data-eyebrow="Indian Air Force · Officer rank">
             <summary aria-label="Open note for Flight Lieutenant">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Air Force</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Shoulder insignia</dt><dd>Two standard stripes.</dd></dl><div class="rank-references"><a href="https://careerairforce.gov.in/sites/default/files/pdf/brochure.pdf#page=22" target="_blank" rel="noopener noreferrer">Indian Air Force rank chart <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-          <article class="rank-card">
-            <span class="rank-card__number" aria-hidden="true">09</span><span class="rank-card__symbol" aria-hidden="true">✦</span>
-            <h3>Flying Officer</h3><p>Officer rank</p>
+          </li>
+          <li class="rank-card rank-card--air-force" id="rank-air-force-flying-officer" data-record tabindex="-1" aria-labelledby="rank-label-air-force-flying-officer">
+            <div class="rank-card__badges"><figure class="rank-insignia" aria-hidden="true"><div class="rank-badge rank-badge--air-force"><span class="rank-band rank-band--standard"></span></div></figure></div>
+            <div class="rank-card__name">
+              <h3 id="rank-label-air-force-flying-officer">Flying Officer</h3>
+              <p class="rank-card__pattern">One standard stripe.</p>
+            </div>
             <details class="record-details" data-title="Flying Officer" data-eyebrow="Indian Air Force · Officer rank">
             <summary aria-label="Open note for Flying Officer">Open note</summary>
-            <div class="record-details__copy"><p>This card is a high-level learning reference in the <strong>Indian Air Force</strong> officer-rank hierarchy.</p><dl><dt>Scope</dt><dd>Rank names and relative hierarchy.</dd><dt>Note</dt><dd>Appointments, insignia, responsibilities and protocol can depend on service rules and context.</dd></dl></div>
+            <div class="record-details__copy"><dl><dt>Shoulder insignia</dt><dd>One standard stripe.</dd></dl><div class="rank-references"><a href="https://careerairforce.gov.in/sites/default/files/pdf/brochure.pdf#page=22" target="_blank" rel="noopener noreferrer">Indian Air Force rank chart <span aria-hidden="true">↗</span></a></div></div>
           </details>
-          </article>
-        </div>
+          </li>
+        </ol>
       </section>
-    <!-- END content --></section>
+    <!-- END content -->
+        <p class="rank-credits">Educational diagrams show selected uniform variants. <a href="https://commons.wikimedia.org/wiki/File:Emblem_of_India.svg" target="_blank" rel="noopener noreferrer">State Emblem artwork source <span aria-hidden="true">↗</span></a></p>
+      </section>
     </main>
     <!-- GENERATED footer -->
     <footer class="site-footer">
       <div class="layout-container">
         <div class="footer-grid">
-          <div><a class="brand" href="index.html" aria-label="Defence Command home"><span class="brand__mark" aria-hidden="true"></span><span>Defence Command</span></a><p class="footer-lede">An educational frontend project for learning about India’s armed forces, public defence information and officer-career pathways.</p></div>
-          <div><p class="footer-title">Explore</p><div class="footer-links"><a href="forces.html">Armed forces</a><a href="ranks.html">Rank explorer</a><a href="equipment.html">Equipment</a><a href="history.html">History</a></div></div>
-          <div><p class="footer-title">Important</p><div class="footer-links"><a href="careers.html">Career pathways</a><a href="about.html">Project &amp; sources</a><a href="https://www.mod.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Defence <span aria-hidden="true">↗</span></a></div></div>
+          <div><a aria-label='Defence Command home' class='brand' href='/'><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Defence Command</span></a><p class="footer-lede">An independent educational reference for India’s armed forces.</p></div>
+          <div><p class="footer-title">Explore</p><div class="footer-links"><a href='/updates'>Public updates</a><a href='/forces'>Armed forces</a><a href='/ranks'>Rank explorer</a><a href='/equipment'>Equipment</a><a href='/history'>History</a></div></div>
+          <div><p class="footer-title">Project and sources</p><div class="footer-links"><a href='/careers'>Career pathways</a><a href='/about'>Project &amp; sources</a><a href="https://www.mod.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Defence <span aria-hidden="true">↗</span></a></div></div>
         </div>
         <div class="footer-bottom"><span>© Defence Command</span><span>Independent educational project · Unaffiliated with government or the armed forces</span></div>
       </div>

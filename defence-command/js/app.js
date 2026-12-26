@@ -2,6 +2,9 @@
   'use strict';
 
   const switcher = document.querySelector('[data-service-switch]');
+  const linkedElement = () => document.getElementById(location.hash.slice(1));
+  let showServicePanel;
+  let resetEquipment;
   if (switcher) {
     const tabs = [...switcher.querySelectorAll('a[data-service]')];
     const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
@@ -56,10 +59,17 @@
         select(targets[event.key], true);
       });
     });
+    function panelIndex(element) {
+      return panels.indexOf(element?.closest('.service-panel'));
+    }
+    showServicePanel = element => {
+      const index = panelIndex(element);
+      if (index >= 0) select(index);
+    };
     const preferred = tabs.findIndex(tab => tab.dataset.service === fromQuery);
-    const anchored = tabs.findIndex(tab => tab.hash === location.hash);
+    const anchored = panelIndex(linkedElement());
     const saved = tabs.findIndex(tab => tab.dataset.service === fromStorage);
-    select([preferred, anchored, saved, 0].find(index => index >= 0));
+    select([anchored, preferred, saved, 0].find(index => index >= 0));
   }
 
   const grid = document.querySelector('#equipment-grid');
@@ -70,6 +80,7 @@
     const count = document.querySelector('#equipment-count');
     const empty = document.querySelector('#equipment-empty');
     const cards = [...grid.querySelectorAll('.equipment-card')];
+    const reset = document.querySelector('#clear-equipment');
 
     function applyFilters() {
       const query = search.value.trim().toLowerCase();
@@ -83,22 +94,39 @@
       }
       count.textContent = `${visible} platform${visible === 1 ? '' : 's'} shown`;
       empty.hidden = visible !== 0;
+      reset.disabled = !search.value && service.value === 'All' && category.value === 'All';
     }
 
     search.addEventListener('input', applyFilters);
     service.addEventListener('change', applyFilters);
     category.addEventListener('change', applyFilters);
-    document.querySelector('#clear-equipment').addEventListener('click', () => {
+    resetEquipment = () => {
       search.value = '';
       service.value = 'All';
       category.value = 'All';
       applyFilters();
+    };
+    reset.addEventListener('click', () => {
+      resetEquipment();
       search.focus();
     });
     search.closest('[data-enhance]').hidden = false;
-    count.hidden = false;
     applyFilters();
   }
+
+  function showLinkedRecord() {
+    const target = linkedElement();
+    if (!target) return;
+    showServicePanel?.(target);
+    if (!target.hasAttribute('data-record')) return;
+    if (target.matches('.equipment-card[hidden]')) resetEquipment();
+    if (target.matches('.timeline-item')) target.querySelector('details').open = true;
+    target.scrollIntoView({ block: 'start' });
+    target.focus({ preventScroll: true });
+  }
+
+  window.addEventListener('hashchange', showLinkedRecord);
+  showLinkedRecord();
 
   const stages = document.querySelector('#career-steps');
   if (stages) {

@@ -11,6 +11,8 @@
 
 ## 🚀 Key Features
 
+- Public Updates: Browse and filter curated dated defence announcements, with direct links to the original public releases.
+
 - **Armed Forces Overview:** Explore the Indian Army, Navy and Air Force.
 - **Rank Explorer:** Understand service-specific officer rank hierarchies.
 - **Equipment Catalogue:** Search and filter publicly documented defence platforms.
@@ -39,6 +41,8 @@ Defence-Command/
 │   ├── scripts/
 │   ├── tests/
 │   ├── index.html
+│   ├── updates.html
+│   ├── updates.json
 │   ├── about.html
 │   ├── careers.html
 │   ├── equipment.html

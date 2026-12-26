@@ -69,19 +69,16 @@
   updateInterest();
 
   const themeToggle = document.querySelector('.theme-toggle');
-  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-  let chosenTheme = readPreference('dc-theme', themes);
+  let chosenTheme = readPreference('dc-theme', themes) || 'night';
 
   function applyTheme() {
-    const theme = chosenTheme || (systemTheme.matches ? 'night' : 'light');
-    document.documentElement.dataset.theme = theme;
-    themeToggle.setAttribute('aria-pressed', String(theme === 'night'));
-    themeToggle.querySelector('.theme-icon').textContent = theme === 'night' ? '☾' : '◐';
+    document.documentElement.dataset.theme = chosenTheme;
+    themeToggle.setAttribute('aria-pressed', String(chosenTheme === 'night'));
+    themeToggle.querySelector('.theme-icon').textContent = chosenTheme === 'night' ? '☾' : '☀';
   }
 
   applyTheme();
   themeToggle.hidden = false;
-  systemTheme.addEventListener('change', applyTheme);
   themeToggle.addEventListener('click', () => {
     chosenTheme = document.documentElement.dataset.theme === 'night' ? 'light' : 'night';
     const stored = savePreference('dc-theme', chosenTheme);
@@ -92,7 +89,7 @@
   const header = document.querySelector('.site-header');
   const nav = document.querySelector('#site-nav');
   const navToggle = document.querySelector('.nav-toggle');
-  const compact = matchMedia('(max-width: 980px)');
+  const compact = matchMedia('(max-width: 1100px)');
   let expanded = false;
 
   function setMenu(open, returnFocus = false) {
@@ -149,6 +146,8 @@
 
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
+    // A queued close event can arrive after the dialog has reopened.
+    if (dialog.open) return;
     document.body.classList.remove('modal-open');
     dialogBody.replaceChildren();
     dialogTrigger?.focus();
@@ -197,21 +196,28 @@
   if (!data || !dialogSupported) return;
 
   const searchButton = document.querySelector('.global-search');
+  const { anchor } = data;
   const searchEntries = [
     ...Object.entries(data.services).map(([key, item]) => ({
       title: item.title, description: item.short, type: 'Service',
-      href: `forces.html?service=${encodeURIComponent(key)}#force-${key.toLowerCase().replaceAll(' ', '-')}`
+      href: `forces.html?service=${encodeURIComponent(key)}#${anchor('force', key)}`
     })),
     ...Object.entries(data.ranks).flatMap(([service, ranks]) => ranks.map(([title]) => ({
       title, description: `${interestNames[service]} officer rank`, type: 'Rank',
-      href: `ranks.html?service=${encodeURIComponent(service)}`
+      href: `ranks.html?service=${encodeURIComponent(service)}#${anchor('rank', service, title)}`
     }))),
     ...data.equipment.map(item => ({
       title: item.name, description: `${item.label} · ${item.services.map(service => interestNames[service]).join(', ')}`,
-      href: 'equipment.html', type: 'Equipment'
+      href: `equipment.html#${anchor('equipment', item.id)}`, type: 'Equipment'
     })),
-    ...data.careers.map(item => ({ title: item.title, description: item.type, href: 'careers.html', type: 'Career path' })),
-    { title: 'Operations & history', description: 'Selected public-history timeline', href: 'history.html', type: 'Section' },
+    ...data.timeline.map(item => ({
+      title: item.title, description: item.year, href: `history.html#${anchor('event', item.id)}`, type: 'History'
+    })),
+    ...data.careers.map(item => ({
+      title: item.title, description: item.type, href: `careers.html#${anchor('career', item.id)}`, type: 'Career path'
+    })),
+    { title: 'Defence exam eligibility calculator', description: 'NDA & NA and CDS (I) 2027 eligibility by academy', href: 'careers.html#eligibility-calculator', type: 'Career tool' },
+    { title: 'Public updates', description: 'Indian defence announcements, releases and PIB sources', href: 'updates.html', type: 'Section' },
     { title: 'About Defence Command', description: 'Project purpose, scope and sources', href: 'about.html', type: 'Section' }
   ];
 
@@ -224,11 +230,19 @@
       child.textContent = value;
       result.append(child);
     }
+    const arrow = document.createElement('i');
+    arrow.textContent = '→';
+    arrow.setAttribute('aria-hidden', 'true');
+    result.append(arrow);
     return result;
   }
 
-  searchButton.hidden = false;
-  searchButton.addEventListener('click', () => {
+  function searchText(value) {
+    return value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  }
+
+  function openSearch() {
+    if (dialog.open) return;
     const content = document.createElement('div');
     content.innerHTML = `<label class="global-search-field">Search topics
       <input class="global-search-input" type="search" placeholder="Try Tejas, Navy, CDS…" autocomplete="off" />
@@ -238,11 +252,16 @@
     const status = content.querySelector('.search-status');
 
     function paint() {
-      const query = input.value.trim().toLowerCase();
-      const matches = query ? searchEntries.filter(item =>
-        `${item.title} ${item.description} ${item.type}`.toLowerCase().includes(query)
-      ) : searchEntries;
-      const shown = matches.slice(0, query ? 8 : 6);
+      const query = searchText(input.value);
+      const terms = query.split(/ +/);
+      const matches = query ? searchEntries.map(item => {
+        const title = searchText(item.title);
+        const searchable = searchText(`${item.title} ${item.description} ${item.type}`);
+        if (!terms.every(term => searchable.includes(term))) return null;
+        const score = title === query ? 3 : title.startsWith(query) ? 2 : terms.every(term => title.includes(term)) ? 1 : 0;
+        return { item, score };
+      }).filter(Boolean).sort((a, b) => b.score - a.score).map(match => match.item) : searchEntries;
+      const shown = matches.slice(0, query ? 8 : 3);
       results.replaceChildren(...shown.map(searchResult));
       if (!query) status.textContent = 'Suggested topics';
       else if (!shown.length) status.textContent = 'No matching topics. Try a service, platform, rank or career route.';
@@ -251,8 +270,29 @@
     }
 
     input.addEventListener('input', paint);
+    results.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      dialogTrigger = null;
+      dialog.close();
+      if (link.href === location.href && link.hash) {
+        // Reopening an already linked record does not emit a native hashchange.
+        window.dispatchEvent(new Event('hashchange'));
+      }
+    });
     paint();
-    openDialog(searchButton, 'Search the portal', 'Defence Command', content);
+    openDialog(searchButton, 'Search Defence Command', '', content);
     input.focus();
+  }
+
+  searchButton.hidden = false;
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) searchButton.querySelector('kbd').textContent = '⌘ K';
+  searchButton.addEventListener('click', openSearch);
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || dialog.open || event.altKey || event.shiftKey ||
+        !(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k') return;
+    if (event.target.closest('input, textarea, select, [contenteditable]')) return;
+    event.preventDefault();
+    openSearch();
   });
 })();

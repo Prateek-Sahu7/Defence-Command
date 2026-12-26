@@ -1,136 +1,195 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Search a concise catalogue of publicly documented Indian defence platforms." />
-    <title>Equipment Explorer — Defence Command</title><link rel="stylesheet" href="css/styles.css" />
-    <script src="js/data.js" defer></script><script src="js/shell.js" defer></script><script src="js/app.js" defer></script>
+  <head prefix="og: https://ogp.me/ns#">
+    <meta charset="UTF-8" />
+    <title>Equipment catalogue — Defence Command</title>
+    <meta name="description" content="Search and compare publicly documented Indian defence platforms by service, type and role, with links to official sources." />
+    <link rel="canonical" href="https://defence-command.netlify.app/equipment" />
+    <link rel="icon" href="assets/images/defence-command-icon.png" type="image/png" sizes="32x32" />
+    <meta property="og:title" content="Equipment catalogue — Defence Command" />
+    <meta property="og:description" content="Search and compare publicly documented Indian defence platforms by service, type and role, with links to official sources." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://defence-command.netlify.app/equipment" />
+    <meta property="og:site_name" content="Defence Command" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content="https://defence-command.netlify.app/assets/images/defence-command-hero.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta property="og:image:alt" content="Illustration of a uniformed figure overlooking the sea at sunset, with a ship and an aircraft in the distance." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Equipment catalogue — Defence Command" />
+    <meta name="twitter:description" content="Search and compare publicly documented Indian defence platforms by service, type and role, with links to official sources." />
+    <meta name="twitter:image" content="https://defence-command.netlify.app/assets/images/defence-command-hero.jpg" />
+    <meta name="twitter:image:alt" content="Illustration of a uniformed figure overlooking the sea at sunset, with a ship and an aircraft in the distance." />
+    <!-- END metadata -->
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/data.js" defer></script><script src="js/shell.js" defer></script><script src="js/reference-tools.js" defer></script><script src="js/app.js" defer></script>
   </head>
   <body data-page="equipment">
     <a class="skip-link" href="#main-content">Skip to content</a><!-- GENERATED header -->
     <header class="site-header">
       <div class="site-header__inner layout-container">
-        <a class="brand" href="index.html" aria-label="Defence Command home"><span class="brand__mark" aria-hidden="true"></span><span>Defence Command</span></a>
+        <a aria-label='Defence Command home' class='brand' href='/'><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Defence Command</span></a>
         <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-          <a href="index.html">Home</a>
-          <a href="forces.html">Forces</a>
-          <a href="ranks.html">Ranks</a>
-          <a href="equipment.html" aria-current="page">Equipment</a>
-          <a href="history.html">History</a>
-          <a href="careers.html">Careers</a>
-          <a href="about.html">About</a>
+          <a href='/'>Home</a>
+          <a href='/updates'>Updates</a>
+          <a href='/forces'>Forces</a>
+          <a href='/ranks'>Ranks</a>
+          <a aria-current='page' href='/equipment'>Equipment</a>
+          <a href='/history'>History</a>
+          <a href='/careers'>Careers</a>
+          <a href='/about'>About</a>
         </nav>
         <div class="header-actions">
-          <button class="icon-button global-search" type="button" aria-label="Search Defence Command" aria-haspopup="dialog" hidden><span aria-hidden="true">⌕</span></button>
-          <button class="icon-button theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">◐</span></button>
+          <button class="icon-button global-search" type="button" aria-label="Search Defence Command" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" hidden><span class="search-icon" aria-hidden="true"></span><span class="search-label">Search</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+          <button class="icon-button theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☾</span></button>
           <button class="icon-button nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation" hidden><span aria-hidden="true">☰</span></button>
         </div>
       </div>
     </header>
     <!-- END header -->
     <main id="main-content" tabindex="-1">
-      <section class="page-hero page-hero--compact"><div class="layout-container page-hero__inner"><p class="eyebrow">Equipment explorer</p><h1>Public platforms.<br /><em>Clear context.</em></h1><p>A concise, searchable learning catalogue of selected systems publicly associated with the Indian services.</p></div></section>
-      <section class="section layout-container">
-        <!-- GENERATED content -->
-    <div class="catalogue-toolbar" data-enhance hidden>
-          <label class="search-field">Search platforms<input id="equipment-search" type="search" placeholder="Name or category" autocomplete="off" /></label>
-          <label class="select-field">Service<select id="equipment-service"><option value="All">All services</option><option>Army</option><option>Navy</option><option>Air Force</option></select></label>
-          <label class="select-field">Category<select id="equipment-category"><option value="All">All categories</option><option>Aircraft</option><option>Helicopter</option><option>Armoured system</option><option>Rocket system</option><option>Naval platform</option><option>Air defence system</option><option>Missile system</option></select></label>
+      <section class="page-hero">
+        <div class="layout-container page-hero__inner">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href='/'>Home</a><span aria-hidden="true">/</span><span>Equipment</span></nav>
+          <h1>Equipment catalogue</h1>
+          <p>Browse selected, publicly documented platforms by service and category.</p>
         </div>
-        <p id="equipment-count" class="result-count" role="status" data-enhance hidden></p>
+      </section>
+      <section class="section layout-container">
+        <!-- GENERATED comparison -->
+    <details id="equipment-comparison" class="reference-comparison" hidden>
+          <summary>Compare platforms</summary>
+          <div class="comparison-content">
+            <div class="comparison-selects">
+              <label class="select-field">Platform 1<select data-compare-slot="1" aria-controls="comparison-table"><option value="">Choose platform</option><option value="tejas">Tejas</option><option value="alh-dhruv">ALH Dhruv</option><option value="arjun-mk1a">Arjun Mk1A</option><option value="pinaka">Pinaka</option><option value="ins-vikrant">INS Vikrant</option><option value="ins-kolkata">INS Kolkata</option><option value="akash">Akash</option><option value="brahmos">BrahMos</option><option value="c-17-globemaster-iii">C-17 Globemaster III</option></select></label>
+              <label class="select-field">Platform 2<select data-compare-slot="2" aria-controls="comparison-table"><option value="">Choose platform</option><option value="tejas">Tejas</option><option value="alh-dhruv">ALH Dhruv</option><option value="arjun-mk1a">Arjun Mk1A</option><option value="pinaka">Pinaka</option><option value="ins-vikrant">INS Vikrant</option><option value="ins-kolkata">INS Kolkata</option><option value="akash">Akash</option><option value="brahmos">BrahMos</option><option value="c-17-globemaster-iii">C-17 Globemaster III</option></select></label>
+              <label class="select-field">Platform 3 (optional)<select data-compare-slot="3" aria-controls="comparison-table"><option value="">Choose platform</option><option value="tejas">Tejas</option><option value="alh-dhruv">ALH Dhruv</option><option value="arjun-mk1a">Arjun Mk1A</option><option value="pinaka">Pinaka</option><option value="ins-vikrant">INS Vikrant</option><option value="ins-kolkata">INS Kolkata</option><option value="akash">Akash</option><option value="brahmos">BrahMos</option><option value="c-17-globemaster-iii">C-17 Globemaster III</option></select></label>
+            </div>
+            <div class="reference-controls-footer">
+              <p id="comparison-status" class="result-count" role="status">Choose two or three platforms to compare.</p>
+              <button type="button" class="text-button" id="comparison-clear">Clear comparison</button>
+            </div>
+            <div id="comparison-wrap" class="reference-table-wrap" role="region" aria-label="Platform comparison" tabindex="0" hidden>
+              <table id="comparison-table" class="reference-table"><caption>Selected platforms</caption><thead></thead><tbody></tbody></table>
+            </div>
+          </div>
+        </details>
+        <script id="comparison-data" type="application/json">[{"id":"tejas","name":"Tejas","type":"Light combat aircraft","services":["Air Force"],"role":"Light multirole aviation","source":{"title":"PIB · Tejas in Indian Air Force service","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=1936373&lang=1&reg=3"}},{"id":"alh-dhruv","name":"ALH Dhruv","type":"Utility helicopter","services":["Army","Air Force","Navy"],"role":"Utility aviation","source":{"title":"PIB · Dhruv Mk III helicopter variants","url":"https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2014340&lang=2&reg=48"}},{"id":"arjun-mk1a","name":"Arjun Mk1A","type":"Main battle tank","services":["Army"],"role":"Heavy armour","source":{"title":"PIB · Arjun Mk-1A order for the Indian Army","url":"https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1757320&lang=2&reg=48"}},{"id":"pinaka","name":"Pinaka","type":"Multi-barrel rocket launcher","services":["Army"],"role":"Rocket artillery","source":{"title":"PIB · Pinaka system for the Indian Army","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=1650038&lang=2&reg=3"}},{"id":"ins-vikrant","name":"INS Vikrant","type":"Aircraft carrier","services":["Navy"],"role":"Carrier aviation","source":{"title":"PIB · INS Vikrant carrier profile","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2182277&lang=1&reg=6"}},{"id":"ins-kolkata","name":"INS Kolkata","type":"Guided-missile destroyer","services":["Navy"],"role":"Surface fleet destroyer","source":{"title":"PIB · Commissioning of INS Kolkata","url":"https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=3&relid=108832"}},{"id":"akash","name":"Akash","type":"Surface-to-air missile system","services":["Army","Air Force"],"role":"Air defence","source":{"title":"PIB · Akash system background","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=1684667&lang=2&reg=48"}},{"id":"brahmos","name":"BrahMos","type":"Supersonic cruise missile","services":["Army","Navy","Air Force"],"role":"Cruise missile programme","source":{"title":"PIB · BrahMos joint development programme","url":"https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=101177"}},{"id":"c-17-globemaster-iii","name":"C-17 Globemaster III","type":"Strategic airlift aircraft","services":["Air Force"],"role":"Strategic airlift","source":{"title":"PIB · C-17 Globemaster III induction","url":"https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=99048"}}]</script>
+    <!-- END comparison -->
+        <!-- GENERATED content -->
+    <div class="catalogue-filter" data-enhance hidden>
+          <div class="catalogue-toolbar">
+            <label class="search-field">Search platforms<input id="equipment-search" type="search" placeholder="Name, category or role" autocomplete="off" /></label>
+            <label class="select-field">Service<select id="equipment-service"><option value="All">All services</option><option>Army</option><option>Navy</option><option>Air Force</option></select></label>
+            <label class="select-field">Category<select id="equipment-category"><option value="All">All categories</option><option>Aircraft</option><option>Helicopter</option><option>Armoured system</option><option>Rocket system</option><option>Naval platform</option><option>Air defence system</option><option>Missile system</option></select></label>
+          </div>
+          <div class="catalogue-status"><p id="equipment-count" class="result-count" role="status"></p><button type="button" class="text-button" id="clear-equipment" disabled>Clear filters</button></div>
+        </div>
         <div id="equipment-grid" class="equipment-grid">
-          <article class="equipment-card" data-search="tejas aircraft light combat aircraft air force" data-services="Air Force" data-category="Aircraft">
-            <div class="equipment-card__visual" aria-hidden="true"><b>T</b><span>01 / Aircraft</span></div>
+          <article class="equipment-card" id="equipment-tejas" data-record tabindex="-1" aria-labelledby="equipment-label-tejas" data-search="tejas aircraft light combat aircraft light multirole aviation air force" data-services="Air Force" data-category="Aircraft">
+            <span class="record-category">Aircraft</span>
+            <h2 id="equipment-label-tejas">Tejas</h2><p>Light combat aircraft</p>
             <div class="equipment-card__tags"><span class="tag">Air Force</span></div>
-            <h2>Tejas</h2><p>Light combat aircraft</p>
+            <p class="reference-provenance"><span>Reviewed <time datetime="2026-11-21">21 Nov 2026</time></span><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=1936373&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer">PIB · Tejas in Indian Air Force service <span aria-hidden="true">↗</span></a></p>
             <details class="record-details" data-title="Tejas" data-eyebrow="Indian Air Force · Aircraft">
             <summary aria-label="View public overview for Tejas">View public overview</summary>
-            <div class="record-details__copy"><p>An Indian light combat aircraft programme publicly associated with the Indian Air Force.</p><dl><dt>Type</dt><dd>Light combat aircraft</dd><dt>Scope note</dt><dd>This overview intentionally omits operational and technical-use details.</dd><dt>Learn more</dt><dd><a href="https://www.mod.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Defence</a></dd></dl></div>
+            <div class="record-details__copy"><p>Tejas is an Indian-developed light combat aircraft introduced into Indian Air Force service in 2016.</p><dl><dt>Type</dt><dd>Light combat aircraft</dd><dt>Public role</dt><dd>Light multirole aviation</dd></dl><p class="reference-provenance"><span>Reviewed <time datetime="2026-11-21">21 Nov 2026</time></span><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=1936373&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer">PIB · Tejas in Indian Air Force service <span aria-hidden="true">↗</span></a></p></div>
           </details>
           </article>
-          <article class="equipment-card" data-search="alh dhruv helicopter utility helicopter army air force navy" data-services="Army|Air Force|Navy" data-category="Helicopter">
-            <div class="equipment-card__visual" aria-hidden="true"><b>D</b><span>02 / Helicopter</span></div>
+          <article class="equipment-card" id="equipment-alh-dhruv" data-record tabindex="-1" aria-labelledby="equipment-label-alh-dhruv" data-search="alh dhruv helicopter utility helicopter utility aviation army air force navy" data-services="Army|Air Force|Navy" data-category="Helicopter">
+            <span class="record-category">Helicopter</span>
+            <h2 id="equipment-label-alh-dhruv">ALH Dhruv</h2><p>Utility helicopter</p>
             <div class="equipment-card__tags"><span class="tag">Army</span><span class="tag">Air Force</span><span class="tag">Navy</span></div>
-            <h2>ALH Dhruv</h2><p>Utility helicopter</p>
+            <p class="reference-provenance"><span>Reviewed <time datetime="2026-11-21">21 Nov 2026</time></span><a href="https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2014340&amp;lang=2&amp;reg=48" target="_blank" rel="noopener noreferrer">PIB · Dhruv Mk III helicopter variants <span aria-hidden="true">↗</span></a></p>
             <details class="record-details" data-title="ALH Dhruv" data-eyebrow="Indian Army · Indian Air Force · Indian Navy · Helicopter">
             <summary aria-label="View public overview for ALH Dhruv">View public overview</summary>
-            <div class="record-details__copy"><p>An indigenous helicopter family publicly associated with multiple Indian services.</p><dl><dt>Type</dt><dd>Utility helicopter</dd><dt>Scope note</dt><dd>Service variants and roles are described in public sources.</dd><dt>Learn more</dt><dd><a href="https://www.mod.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Defence</a></dd></dl></div>
+            <div class="record-details__copy"><p>Dhruv is a Hindustan Aeronautics helicopter family with utility variants for search and rescue, cargo transport and medical evacuation.</p><dl><dt>Type</dt><dd>Utility helicopter</dd><dt>Public role</dt><dd>Utility aviation</dd></dl><p class="reference-provenance"><span>Reviewed <time datetime="2026-11-21">21 Nov 2026</time></span><a href="https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2014340&amp;lang=2&amp;reg=48" target="_blank" rel="noopener noreferrer">PIB · Dhruv Mk III helicopter variants <span aria-hidden="true">↗</span></a></p></div>
           </details>
           </article>
-          <article class="equipment-card" data-search="arjun mk1a armoured system main battle tank army" data-services="Army" data-category="Armoured system">
-            <div class="equipment-card__visual" aria-hidden="true"><b>A</b><span>03 / Armoured system</span></div>
+          <article class="equipment-card" id="equipment-arjun-mk1a" data-record tabindex="-1" aria-labelledby="equipment-label-arjun-mk1a" data-search="arjun mk1a armoured system main battle tank heavy armour army" data-services="Army" data-category="Armoured system">
+            <span class="record-category">Armoured system</span>
+            <h2 id="equipment-label-arjun-mk1a">Arjun Mk1A</h2><p>Main battle tank</p>
             <div class="equipment-card__tags"><span class="tag">Army</span></div>
-            <h2>Arjun Mk1A</h2><p>Main battle tank</p>
+            <p class="reference-provenance"><span>Reviewed <time datetime="2026-11-21">21 Nov 2026</time></span><a href="https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1757320&amp;lang=2&amp;reg=48" target="_blank" rel="noopener noreferrer">PIB · Arjun Mk-1A order for the Indian Army <span aria-hidden="true">↗</span></a></p>
             <details class="record-details" data-title="Arjun Mk1A" data-eyebrow="Indian Army · Armoured system">
             <summary aria-label="View public overview for Arjun Mk1A">View public overview</summary>
-            <div class="record-details__copy"><p>An Indian main battle tank programme referenced in public Ministry of Defence material.</p><dl><dt>Type</dt><dd>Main battle tank</dd><dt>Scope note</dt><dd>This card is for general awareness only.</dd><dt>Learn more</dt><dd><a href="https://www.mod.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Defence</a></dd></dl></div>
+            <div class="record-details__copy"><p>DRDO developed the Mk-1A as a variant of the Arjun main battle tank for the Indian Army.</p><dl><dt>Type</dt><dd>Main battle tank</dd><dt>Public role</dt><dd>Heavy armour</dd></dl><p class="reference-provenance"><span>Reviewed <time datetime="2026-11-21">21 Nov 2026</time></span><a href="https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1757320&amp;lang=2&amp;reg=48" target="_blank" rel="noopener noreferrer">PIB · Arjun Mk-1A order for the Indian Army <span aria-hidden="true">↗</span></a></p></div>
           </details>
           </article>
-          <article class="equipment-card" data-search="pinaka rocket system multi-barrel rocket launcher army" data-services="Army" data-category="Rocket system">
-            <div class="equipment-card__visual" aria-hidden="true"><b>P</b><span>04 / Rocket system</span></div>
+          <article class="equipment-card" id="equipment-pinaka" data-record tabindex="-1" aria-labelledby="equipment-label-pinaka" data-search="pinaka rocket system multi-barrel rocket launcher rocket artillery army" data-services="Army" data-category="Rocket system">
+            <span class="record-category">Rocket system</span>
+            <h2 id="equipment-label-pinaka">Pinaka</h2><p>Multi-barrel rocket launcher</p>
             <div class="equipment-card__tags"><span class="tag">Army</span></div>
-            <h2>Pinaka</h2><p>Multi-barrel rocket launcher</p>
+            <p class="reference-provenance"><span>Reviewed <time datetime="2026-11-21">21 Nov 2026</time></span><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=1650038&amp;lang=2&amp;reg=3" target="_blank" rel="noopener noreferrer">PIB · Pinaka system for the Indian Army <span aria-hidden="true">↗</span></a></p>
             <details class="record-details" data-title="Pinaka" data-eyebrow="Indian Army · Rocket system">
             <summary aria-label="View public overview for Pinaka">View public overview</summary>
-            <div class="record-details__copy"><p>An Indian multi-barrel rocket launcher system publicly documented in defence-industry and ministry information.</p><dl><dt>Type</dt><dd>Multi-barrel rocket launcher</dd><dt>Scope note</dt><dd>No operational parameters are presented here.</dd><dt>Learn more</dt><dd><a href="https://www.mod.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Defence</a></dd></dl></div>
+            <div class="record-details__copy"><p>Pinaka is a multiple-launch rocket artillery system developed by DRDO for the Indian Army.</p><dl><dt>Type</dt><dd>Multi-barrel rocket launcher</dd><dt>Public role</dt><dd>Rocket artillery</dd></dl><p class="reference-provenance"><span>Reviewed <time datetime="2026-11-21">21 Nov 2026</time></span><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=1650038&amp;lang=2&amp;reg=3" target="_blank" rel="noopener noreferrer">PIB · Pinaka system for the Indian Army <span aria-hidden="true">↗</span></a></p></div>
           </details>
           </article>
-          <article class="equipment-card" data-search="ins vikrant naval platform aircraft carrier navy" data-services="Navy" data-category="Naval platform">
-            <div class="equipment-card__visual" aria-hidden="true"><b>V</b><span>05 / Naval platform</span></div>
+          <article class="equipment-card" id="equipment-ins-vikrant" data-record tabindex="-1" aria-labelledby="equipment-label-ins-vikrant" data-search="ins vikrant naval platform aircraft carrier carrier aviation navy" data-services="Navy" data-category="Naval platform">
+            <span class="record-category">Naval platform</span>
+            <h2 id="equipment-label-ins-vikrant">INS Vikrant</h2><p>Aircraft carrier</p>
             <div class="equipment-card__tags"><span class="tag">Navy</span></div>
-            <h2>INS Vikrant</h2><p>Aircraft carrier</p>
+            <p class="reference-provenance"><span>Reviewed <time datetime="2026-11-21">21 Nov 2026</time></span><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2182277&amp;lang=1&amp;reg=6" target="_blank" rel="noopener noreferrer">PIB · INS Vikrant carrier profile <span aria-hidden="true">↗</span></a></p>
             <details class="record-details" data-title="INS Vikrant" data-eyebrow="Indian Navy · Naval platform">
             <summary aria-label="View public overview for INS Vikrant">View public overview</summary>
-            <div class="record-details__copy"><p>India’s indigenously built aircraft carrier, publicly associated with the Indian Navy.</p><dl><dt>Type</dt><dd>Aircraft carrier</dd><dt>Scope note</dt><dd>See official Navy and Ministry of Defence sources for public updates.</dd><dt>Learn more</dt><dd><a href="https://www.mod.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Defence</a></dd></dl></div>
+            <div class="record-details__copy"><p>India’s first domestically built aircraft carrier entered Indian Navy service in 2022 and took its name from the earlier INS Vikrant.</p><dl><dt>Type</dt><dd>Aircraft carrier</dd><dt>Public role</dt><dd>Carrier aviation</dd></dl><p class="reference-provenance"><span>Reviewed <time datetime="2026-11-21">21 Nov 2026</time></span><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2182277&amp;lang=1&amp;reg=6" target="_blank" rel="noopener noreferrer">PIB · INS Vikrant carrier profile <span aria-hidden="true">↗</span></a></p></div>
           </details>
           </article>
-          <article class="equipment-card" data-search="ins kolkata naval platform guided-missile destroyer navy" data-services="Navy" data-category="Naval platform">
-            <div class="equipment-card__visual" aria-hidden="true"><b>K</b><span>06 / Naval platform</span></div>
+          <article class="equipment-card" id="equipment-ins-kolkata" data-record tabindex="-1" aria-labelledby="equipment-label-ins-kolkata" data-search="ins kolkata naval platform guided-missile destroyer surface fleet destroyer navy" data-services="Navy" data-category="Naval platform">
+            <span class="record-category">Naval platform</span>
+            <h2 id="equipment-label-ins-kolkata">INS Kolkata</h2><p>Guided-missile destroyer</p>
             <div class="equipment-card__tags"><span class="tag">Navy</span></div>
-            <h2>INS Kolkata</h2><p>Guided-missile destroyer</p>
+            <p class="reference-provenance"><span>Reviewed <time datetime="2026-11-21">21 Nov 2026</time></span><a href="https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&amp;reg=3&amp;relid=108832" target="_blank" rel="noopener noreferrer">PIB · Commissioning of INS Kolkata <span aria-hidden="true">↗</span></a></p>
             <details class="record-details" data-title="INS Kolkata" data-eyebrow="Indian Navy · Naval platform">
             <summary aria-label="View public overview for INS Kolkata">View public overview</summary>
-            <div class="record-details__copy"><p>A class of Indian Navy destroyers widely covered in public sources.</p><dl><dt>Type</dt><dd>Guided-missile destroyer</dd><dt>Scope note</dt><dd>Platform information is kept intentionally high level.</dd><dt>Learn more</dt><dd><a href="https://www.mod.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Defence</a></dd></dl></div>
+            <div class="record-details__copy"><p>INS Kolkata is the lead ship of the Kolkata class of destroyers and entered Indian Navy service in 2014.</p><dl><dt>Type</dt><dd>Guided-missile destroyer</dd><dt>Public role</dt><dd>Surface fleet destroyer</dd></dl><p class="reference-provenance"><span>Reviewed <time datetime="2026-11-21">21 Nov 2026</time></span><a href="https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&amp;reg=3&amp;relid=108832" target="_blank" rel="noopener noreferrer">PIB · Commissioning of INS Kolkata <span aria-hidden="true">↗</span></a></p></div>
           </details>
           </article>
-          <article class="equipment-card" data-search="akash air defence system surface-to-air missile system army air force" data-services="Army|Air Force" data-category="Air defence system">
-            <div class="equipment-card__visual" aria-hidden="true"><b>AK</b><span>07 / Air defence system</span></div>
+          <article class="equipment-card" id="equipment-akash" data-record tabindex="-1" aria-labelledby="equipment-label-akash" data-search="akash air defence system surface-to-air missile system air defence army air force" data-services="Army|Air Force" data-category="Air defence system">
+            <span class="record-category">Air defence system</span>
+            <h2 id="equipment-label-akash">Akash</h2><p>Surface-to-air missile system</p>
             <div class="equipment-card__tags"><span class="tag">Army</span><span class="tag">Air Force</span></div>
-            <h2>Akash</h2><p>Surface-to-air missile system</p>
+            <p class="reference-provenance"><span>Reviewed <time datetime="2026-11-21">21 Nov 2026</time></span><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=1684667&amp;lang=2&amp;reg=48" target="_blank" rel="noopener noreferrer">PIB · Akash system background <span aria-hidden="true">↗</span></a></p>
             <details class="record-details" data-title="Akash" data-eyebrow="Indian Army · Indian Air Force · Air defence system">
             <summary aria-label="View public overview for Akash">View public overview</summary>
-            <div class="record-details__copy"><p>An Indian air-defence missile system referenced in public sources.</p><dl><dt>Type</dt><dd>Surface-to-air missile system</dd><dt>Scope note</dt><dd>This page does not provide operational specifications.</dd><dt>Learn more</dt><dd><a href="https://www.mod.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Defence</a></dd></dl></div>
+            <div class="record-details__copy"><p>India developed Akash as a surface-to-air missile system adopted by the Indian Air Force and the Indian Army.</p><dl><dt>Type</dt><dd>Surface-to-air missile system</dd><dt>Public role</dt><dd>Air defence</dd></dl><p class="reference-provenance"><span>Reviewed <time datetime="2026-11-21">21 Nov 2026</time></span><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=1684667&amp;lang=2&amp;reg=48" target="_blank" rel="noopener noreferrer">PIB · Akash system background <span aria-hidden="true">↗</span></a></p></div>
           </details>
           </article>
-          <article class="equipment-card" data-search="brahmos missile system supersonic cruise missile army navy air force" data-services="Army|Navy|Air Force" data-category="Missile system">
-            <div class="equipment-card__visual" aria-hidden="true"><b>B</b><span>08 / Missile system</span></div>
+          <article class="equipment-card" id="equipment-brahmos" data-record tabindex="-1" aria-labelledby="equipment-label-brahmos" data-search="brahmos missile system supersonic cruise missile cruise missile programme army navy air force" data-services="Army|Navy|Air Force" data-category="Missile system">
+            <span class="record-category">Missile system</span>
+            <h2 id="equipment-label-brahmos">BrahMos</h2><p>Supersonic cruise missile</p>
             <div class="equipment-card__tags"><span class="tag">Army</span><span class="tag">Navy</span><span class="tag">Air Force</span></div>
-            <h2>BrahMos</h2><p>Supersonic cruise missile</p>
+            <p class="reference-provenance"><span>Reviewed <time datetime="2026-11-21">21 Nov 2026</time></span><a href="https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&amp;reg=48&amp;relid=101177" target="_blank" rel="noopener noreferrer">PIB · BrahMos joint development programme <span aria-hidden="true">↗</span></a></p>
             <details class="record-details" data-title="BrahMos" data-eyebrow="Indian Army · Indian Navy · Indian Air Force · Missile system">
             <summary aria-label="View public overview for BrahMos">View public overview</summary>
-            <div class="record-details__copy"><p>A missile system publicly associated with Indian service use in several domains.</p><dl><dt>Type</dt><dd>Supersonic cruise missile</dd><dt>Scope note</dt><dd>Refer to official public sources for current programme information.</dd><dt>Learn more</dt><dd><a href="https://www.mod.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Defence</a></dd></dl></div>
+            <div class="record-details__copy"><p>The BrahMos cruise missile originated in a joint programme between India’s DRDO and Russia’s NPO Mashinostroyenia.</p><dl><dt>Type</dt><dd>Supersonic cruise missile</dd><dt>Public role</dt><dd>Cruise missile programme</dd></dl><p class="reference-provenance"><span>Reviewed <time datetime="2026-11-21">21 Nov 2026</time></span><a href="https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&amp;reg=48&amp;relid=101177" target="_blank" rel="noopener noreferrer">PIB · BrahMos joint development programme <span aria-hidden="true">↗</span></a></p></div>
           </details>
           </article>
-          <article class="equipment-card" data-search="c-17 globemaster iii aircraft strategic airlift aircraft air force" data-services="Air Force" data-category="Aircraft">
-            <div class="equipment-card__visual" aria-hidden="true"><b>C17</b><span>09 / Aircraft</span></div>
+          <article class="equipment-card" id="equipment-c-17-globemaster-iii" data-record tabindex="-1" aria-labelledby="equipment-label-c-17-globemaster-iii" data-search="c-17 globemaster iii aircraft strategic airlift aircraft strategic airlift air force" data-services="Air Force" data-category="Aircraft">
+            <span class="record-category">Aircraft</span>
+            <h2 id="equipment-label-c-17-globemaster-iii">C-17 Globemaster III</h2><p>Strategic airlift aircraft</p>
             <div class="equipment-card__tags"><span class="tag">Air Force</span></div>
-            <h2>C-17 Globemaster III</h2><p>Strategic airlift aircraft</p>
+            <p class="reference-provenance"><span>Reviewed <time datetime="2026-11-21">21 Nov 2026</time></span><a href="https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&amp;reg=48&amp;relid=99048" target="_blank" rel="noopener noreferrer">PIB · C-17 Globemaster III induction <span aria-hidden="true">↗</span></a></p>
             <details class="record-details" data-title="C-17 Globemaster III" data-eyebrow="Indian Air Force · Aircraft">
             <summary aria-label="View public overview for C-17 Globemaster III">View public overview</summary>
-            <div class="record-details__copy"><p>A transport aircraft publicly operated by the Indian Air Force for strategic airlift roles.</p><dl><dt>Type</dt><dd>Strategic airlift aircraft</dd><dt>Scope note</dt><dd>This summary is introductory and non-operational.</dd><dt>Learn more</dt><dd><a href="https://www.mod.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Defence</a></dd></dl></div>
+            <div class="record-details__copy"><p>The Indian Air Force inducted the C-17 Globemaster III in 2013 for long-distance transport, including support for disaster relief.</p><dl><dt>Type</dt><dd>Strategic airlift aircraft</dd><dt>Public role</dt><dd>Strategic airlift</dd></dl><p class="reference-provenance"><span>Reviewed <time datetime="2026-11-21">21 Nov 2026</time></span><a href="https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&amp;reg=48&amp;relid=99048" target="_blank" rel="noopener noreferrer">PIB · C-17 Globemaster III induction <span aria-hidden="true">↗</span></a></p></div>
           </details>
           </article>
         </div>
-    <!-- END content --><div id="equipment-empty" class="empty-state" hidden><span>⌕</span><h2>No matching platforms</h2><p>Try a broader term or clear one of the filters.</p><button class="text-button" type="button" id="clear-equipment">Clear filters</button></div>
+        <div id="equipment-empty" class="empty-state" hidden><h2>No matching platforms</h2><p>Try a shorter search or clear the service and category filters.</p></div>
+    <!-- END content -->
       </section>
     </main>
     <!-- GENERATED footer -->
     <footer class="site-footer">
       <div class="layout-container">
         <div class="footer-grid">
-          <div><a class="brand" href="index.html" aria-label="Defence Command home"><span class="brand__mark" aria-hidden="true"></span><span>Defence Command</span></a><p class="footer-lede">An educational frontend project for learning about India’s armed forces, public defence information and officer-career pathways.</p></div>
-          <div><p class="footer-title">Explore</p><div class="footer-links"><a href="forces.html">Armed forces</a><a href="ranks.html">Rank explorer</a><a href="equipment.html">Equipment</a><a href="history.html">History</a></div></div>
-          <div><p class="footer-title">Important</p><div class="footer-links"><a href="careers.html">Career pathways</a><a href="about.html">Project &amp; sources</a><a href="https://www.mod.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Defence <span aria-hidden="true">↗</span></a></div></div>
+          <div><a aria-label='Defence Command home' class='brand' href='/'><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Defence Command</span></a><p class="footer-lede">An independent educational reference for India’s armed forces.</p></div>
+          <div><p class="footer-title">Explore</p><div class="footer-links"><a href='/updates'>Public updates</a><a href='/forces'>Armed forces</a><a href='/ranks'>Rank explorer</a><a href='/equipment'>Equipment</a><a href='/history'>History</a></div></div>
+          <div><p class="footer-title">Project and sources</p><div class="footer-links"><a href='/careers'>Career pathways</a><a href='/about'>Project &amp; sources</a><a href="https://www.mod.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Defence <span aria-hidden="true">↗</span></a></div></div>
         </div>
         <div class="footer-bottom"><span>© Defence Command</span><span>Independent educational project · Unaffiliated with government or the armed forces</span></div>
       </div>

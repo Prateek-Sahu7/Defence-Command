@@ -16,7 +16,8 @@ Then visit [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Pass a port as the 
 
 ## Pages
 
-- `index.html` — landing page and saved-interest picker
+- `index.html` — landing page, latest public updates and saved-interest picker
+- `updates.html` — searchable, paginated public news and announcements
 - `forces.html` — interactive Indian Army, Navy and Air Force overview
 - `ranks.html` — service-specific officer-rank explorer
 - `equipment.html` — searchable and filterable public-platform catalogue
@@ -32,11 +33,13 @@ Then visit [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Pass a port as the 
 - Dynamic service tabs and rank cards
 - Search and filters for the equipment catalogue
 - Keyboard-operable detail dialogs and native timeline disclosures
+- Public Updates with source/topic/date filters, pagination and topic counts
+- Eligibility and reference tools
 - Reduced-motion support and keyboard-visible focus states
 
 ## Maintenance and checks
 
-Edit educational records and official sources in `js/data.js`. Edit shared navigation and generated card markup in `scripts/site.cjs`. The static HTML files include the output of that script in marked regions. Edit page-specific copy outside those regions. Regenerate the pages and run the regression tests before committing.
+The checked-in public HTML, CSS and JavaScript match the release retrieved from the live site on 26 December 2026 (editorial digest reviewed 25 December). The original newer development workspace was not available, so the pre-rendered reference and careers HTML is preserved as editable static source. Edit both `js/data.js` and the corresponding HTML reference content when changing educational records. Edit new public updates in `updates.json`; the build script regenerates the edition, the full release list and dashboard counts, embedded JSON and homepage highlights from that file. Regenerate and run the tests before committing.
 
 ```sh
 node scripts/site.cjs --write
@@ -45,9 +48,9 @@ node --test tests/site.test.cjs
 
 For the optional Chromium smoke test, make Playwright and Chromium available in the test environment, then run `node tests/browser.cjs`. Use `PLAYWRIGHT_MODULE` for an existing Playwright installation outside this project, and `CHROME_PATH` for an installed Chrome executable. The build and default test suite have no package dependencies.
 
-`js/shell.js` handles global navigation, preference controls and dialogs. `js/app.js` enhances the service selectors, equipment filters and careers stage picker. All seven pages contain navigation and reference content in their HTML. When scripts are unavailable, native disclosures provide the record notes and historical details. Global search and saved preferences require JavaScript.
+`js/shell.js` handles global navigation, preference controls and dialogs. `js/app.js` enhances the service selectors, equipment filters and careers stage picker. All eight pages contain navigation and reference content in their HTML. When scripts are unavailable, native disclosures provide the record notes and historical details. Global search and saved preferences require JavaScript.
 
-The publish command in `netlify.toml` is `node scripts/site.cjs --build`. It verifies the generated regions and copies the seven pages and their public assets to `dist/`. The generated `_redirects` supports the existing extensionless URLs alongside the HTML files. The local preview serves the same files and aliases. Confirm account settings and routing in an approved Netlify preview before a production release.
+The publish command in `netlify.toml` is `node scripts/site.cjs --build`. It verifies the generated update regions and copies the eight pages and their public assets to `dist/`. The generated `_redirects` supports the existing extensionless URLs alongside the HTML files. The local preview serves the same files and aliases. Confirm account settings and routing in an approved Netlify preview before a production release.
 
 ## Source note
 
@@ -55,4 +58,4 @@ Recruitment eligibility, dates, vacancies and procedures can change. The careers
 
 ## Asset note
 
-`assets/images/defence-command-hero.png` is an original AI-generated visual made for this educational project. It depicts non-operational, editorial land/sea/air imagery and contains no text, insignia or logos.
+`assets/images/defence-command-hero.png` (retained as a source asset, with optimized JPEG and WebP variants used in production) is an original AI-generated visual made for this educational project. It depicts non-operational, editorial land/sea/air imagery and contains no text, insignia or logos.
